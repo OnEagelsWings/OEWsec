@@ -1,0 +1,27 @@
+{
+ "_hinweis": "Von Hand gepflegte Ergänzungen. Wird bei jedem Feed-Bau übernommen. Nur Daten, kein Code.",
+ "command_patterns": [
+  {"all": ["powershell", "frombase64string", "invoke-expression"], "reason": "entschlüsselt und startet versteckten PowerShell-Code"},
+  {"all": ["powershell", "-nop", "bypass", "http"], "reason": "PowerShell lädt ungeprüft Code aus dem Internet"},
+  {"all": ["curl", "http", "-o", "\\appdata\\"], "reason": "lädt Programm in Benutzerordner herunter"},
+  {"all": ["schtasks", "/create", "\\appdata\\"], "reason": "legt geplante Aufgabe für Programm aus Benutzerordner an"},
+  {"all": ["wmic", "process call create"], "reason": "startet Prozess über WMI (typisch für Angreifer)"},
+  {"all": ["vssadmin", "delete shadows"], "reason": "löscht Wiederherstellungspunkte (typisch für Erpressungstrojaner)"}
+ ],
+ "spyware_processes": {
+  "spyagent.exe": "Spytech SpyAgent",
+  "realtime-spy.exe": "Realtime-Spy",
+  "kgbspy.exe": "KGB Spy",
+  "hoverwatch.exe": "Hoverwatch"
+ },
+ "suspicious_ports": {
+  "1604": "DarkComet/Remcos (typischer RAT-Port)",
+  "2404": "Remcos RAT",
+  "5552": "njRAT",
+  "6606": "AsyncRAT",
+  "7707": "AsyncRAT",
+  "8808": "AsyncRAT"
+ },
+ "protected_domains": ["malwarebytes.org", "emsisoft.com", "hitmanpro.com", "safebrowsing.googleapis.com"],
+ "rmm_artifacts": []
+}

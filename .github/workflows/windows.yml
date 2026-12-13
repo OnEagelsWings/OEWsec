@@ -1,0 +1,91 @@
+name: Windows – Test und EXE
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest pyyaml
+      - run: python -m pytest -q
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest pyinstaller pyyaml
+      - name: Unit-Tests unter Windows
+        run: python -m pytest -q
+      - name: Echte Prüfung dieses Windows-Systems
+        run: python -m oewsec audit --verbose --json audit.json --html audit.html
+      - name: Härtung und Rückgängig (echte Registry, HKCU)
+        shell: pwsh
+        run: |
+          python -m oewsec harden --recommended --dry-run
+          python -m oewsec harden --fix advertising-id typing-data -y
+          $v = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo').Enabled
+          if ($v -ne 0) { throw "Werbe-ID nicht abgeschaltet ($v)" }
+          python -m oewsec restore
+          if ($LASTEXITCODE -ne 0) { throw "restore fehlgeschlagen" }
+      - name: Wächter-Momentaufnahme und GUI-Import
+        run: |
+          python -c "from oewsec.system import get_system; from oewsec.monitor import light_snapshot, heavy_snapshot; s=get_system(); print(light_snapshot(s)); print(heavy_snapshot(s))"
+          python -c "import oewsec.gui"
+      - name: Bedrohungsdaten, Lernen und Hintergrundschutz (echtes Windows)
+        shell: pwsh
+        run: |
+          # Update-Mechanismus gegen den Feed GENAU dieses Commits testen (main hat ihn evtl. noch nicht)
+          python -m oewsec update --url "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/intel/threats.json"
+          if ($LASTEXITCODE -ne 0) { throw "Update der Bedrohungsdaten fehlgeschlagen" }
+          python -m oewsec status
+          python -m oewsec learn --finish
+          python -m oewsec background install
+          python -m oewsec audit --json audit2.json -q
+          $cmd = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').'OEWsec Hintergrundschutz'
+          if (-not $cmd) { throw "Autostart nicht eingetragen" }
+          python -c "import json; d=json.load(open('audit2.json', encoding='utf-8')); bad=[f['title'] for f in d['findings'] if 'Hintergrundschutz' in ' '.join(f['evidence'])]; assert not bad, bad"
+          python -m oewsec background uninstall
+      - name: EXE bauen
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name OEWsec --paths . --add-data "intel/threats.json;oewsec/data" packaging/launcher.py
+          pyinstaller --noconfirm --onefile --console --name oewsec-cli --paths . --add-data "intel/threats.json;oewsec/data" packaging/launcher.py
+      - name: EXE signieren (falls Schlüssel eingerichtet)
+        env:
+          OEWSEC_SIGNING_KEY: ${{ secrets.OEWSEC_SIGNING_KEY }}
+        run: |
+          python tools/sign.py program dist/OEWsec.exe
+          python tools/sign.py program dist/oewsec-cli.exe
+      - name: EXE testen
+        run: |
+          ./dist/oewsec-cli.exe audit -q --json exe-audit.json
+          ./dist/oewsec-cli.exe status
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OEWsec-Windows
+          path: |
+            dist/OEWsec.exe
+            dist/oewsec-cli.exe
+            dist/*.sig
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pruefbericht-CI
+          path: |
+            audit.html
+            audit.json
+      - name: Release (bei Tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "${{ github.ref_name }}" (Get-ChildItem dist -Include *.exe,*.sig -Recurse | % FullName) --title "OEWsec ${{ github.ref_name }}" --notes "Windows-Programm, siehe README."

@@ -1,0 +1,42 @@
+name: Bedrohungsdaten aktualisieren
+
+# Täglich neue Bedrohungsdaten aus öffentlichen Quellen zusammenstellen, prüfen,
+# (falls Schlüssel eingerichtet) signieren und veröffentlichen. Die installierten
+# Programme laden sie automatisch nach.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intel
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml pytest
+      - name: Tests (Feed-Prüfung)
+        run: python -m pytest -q
+      - name: Feed bauen
+        run: python tools/build_intel.py
+      - name: Signieren
+        env:
+          OEWSEC_SIGNING_KEY: ${{ secrets.OEWSEC_SIGNING_KEY }}
+        run: python tools/sign.py intel intel/threats.json
+      - name: Veröffentlichen
+        run: |
+          git config user.name "oewsec-intel-bot"
+          git config user.email "oewsec-intel-bot@users.noreply.github.com"
+          git add intel/threats.json intel/history.json
+          [ -f intel/threats.json.sig ] && git add intel/threats.json.sig
+          if git diff --cached --quiet; then echo "Keine Änderungen."; exit 0; fi
+          git commit -m "Bedrohungsdaten $(date -u +%Y-%m-%d)"
+          git push

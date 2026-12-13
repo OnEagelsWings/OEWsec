@@ -1,0 +1,3930 @@
+{
+ "bad_hashes": {},
+ "c2_domains": {},
+ "c2_ips": {
+  "103.147.225.210": "Stalkerware PhoneSpy",
+  "104.18.54.129": "Stalkerware iKeyMonitor",
+  "104.18.55.129": "Stalkerware iKeyMonitor",
+  "104.236.73.120": "Stalkerware Hoverwatch",
+  "104.25.169.109": "Stalkerware iKeyMonitor",
+  "104.25.170.109": "Stalkerware iKeyMonitor",
+  "104.25.28.15": "Stalkerware EasyLogger",
+  "104.25.29.15": "Stalkerware EasyLogger",
+  "104.26.14.56": "Stalkerware iKeyMonitor",
+  "104.26.15.56": "Stalkerware iKeyMonitor",
+  "108.178.9.124": "Stalkerware SentryPC",
+  "119.8.35.235": "Stalkerware FlexiSpy",
+  "138.201.32.118": "Stalkerware Spy24",
+  "139.59.125.208": "Stalkerware Trackplus",
+  "149.56.26.44": "Stalkerware Hoverwatch",
+  "158.69.24.236": "Stalkerware Hoverwatch",
+  "162.144.212.52": "Stalkerware Xnore",
+  "162.144.75.253": "Stalkerware CatWatchful",
+  "167.114.114.207": "Stalkerware AppSpy",
+  "167.71.189.163": "Stalkerware TheWiSpy",
+  "172.67.194.85": "Stalkerware iKeyMonitor",
+  "172.67.73.2": "Stalkerware iKeyMonitor",
+  "172.67.81.216": "Stalkerware EasyLogger",
+  "172.67.82.183": "Stalkerware iKeyMonitor",
+  "175.126.146.147": "Stalkerware PhoneSpy",
+  "176.9.42.16": "Stalkerware Reptilicus",
+  "178.33.203.110": "Stalkerware AndroidMonitor",
+  "178.62.59.165": "Stalkerware Snoopza",
+  "184.154.69.210": "Stalkerware RealtimeSpy",
+  "185.2.103.130": "Stalkerware MonitorUltra",
+  "185.87.51.116": "Stalkerware Trackplus",
+  "188.130.241.205": "Stalkerware Hoverwatch",
+  "198.100.150.203": "Stalkerware Hoverwatch",
+  "199.38.181.70": "Stalkerware FreeAndroidSpy",
+  "201.33.21.62": "Stalkerware eagleSPY",
+  "213.239.228.196": "Stalkerware SpyHuman",
+  "217.182.176.52": "Stalkerware FreeAndroidSpy",
+  "217.182.250.165": "Stalkerware Snoopza",
+  "37.120.162.163": "Stalkerware MobileSpy",
+  "45.114.224.147": "Stalkerware CatWatchful",
+  "45.40.135.228": "Stalkerware CallSMSTracker",
+  "45.79.149.154": "Stalkerware ShadySpy",
+  "46.105.57.148": "Stalkerware Snoopza",
+  "46.40.125.240": "Stalkerware FreeAndroidSpy",
+  "47.252.23.40": "Stalkerware MyCellSpy",
+  "47.88.63.70": "Stalkerware ClevGuard",
+  "50.28.38.175": "Stalkerware EasyPhoneTrack",
+  "51.15.183.209": "Stalkerware MobileTrackerFree",
+  "52.22.130.9": "Stalkerware KidsShield",
+  "52.90.126.68": "Stalkerware Spylix",
+  "67.227.193.142": "Stalkerware pcTattletale",
+  "69.64.74.239": "Stalkerware TheTruthSpy",
+  "69.64.81.166": "Stalkerware TheTruthSpy",
+  "69.64.81.49": "Stalkerware TheTruthSpy",
+  "69.64.81.98": "Stalkerware TheTruthSpy",
+  "69.64.91.29": "Stalkerware TheTruthSpy",
+  "78.46.34.14": "Stalkerware TalkLog",
+  "78.47.16.3": "Stalkerware HelloSpy",
+  "80.241.216.14": "Stalkerware MonitorUltra",
+  "85.13.206.195": "Stalkerware TheOneSpy",
+  "85.13.218.229": "Stalkerware TheOneSpy",
+  "89.33.190.8": "Stalkerware VIPTrack",
+  "91.121.70.22": "Stalkerware SpyMasterPro",
+  "91.196.212.201": "Stalkerware LetMeSpy",
+  "91.196.212.202": "Stalkerware LetMeSpy"
+ },
+ "command_patterns": [
+  {
+   "all": [
+    "powershell",
+    "frombase64string",
+    "invoke-expression"
+   ],
+   "reason": "entschlüsselt und startet versteckten PowerShell-Code"
+  },
+  {
+   "all": [
+    "powershell",
+    "-nop",
+    "bypass",
+    "http"
+   ],
+   "reason": "PowerShell lädt ungeprüft Code aus dem Internet"
+  },
+  {
+   "all": [
+    "schtasks",
+    "/create",
+    "\\appdata\\"
+   ],
+   "reason": "legt geplante Aufgabe für Programm aus Benutzerordner an"
+  },
+  {
+   "all": [
+    "wmic",
+    "process call create"
+   ],
+   "reason": "startet Prozess über WMI (typisch für Angreifer)"
+  },
+  {
+   "all": [
+    "vssadmin",
+    "delete shadows"
+   ],
+   "reason": "löscht Wiederherstellungspunkte (typisch für Erpressungstrojaner)"
+  }
+ ],
+ "generated": "2026-12-13T19:23:14Z",
+ "min_app_version": "1.1.0",
+ "protected_domains": [
+  "malwarebytes.org",
+  "emsisoft.com",
+  "hitmanpro.com",
+  "safebrowsing.googleapis.com"
+ ],
+ "remote_access_processes": {
+  "aa_v3.exe": "Ammyy Admin",
+  "action1_agent.exe": "Action1",
+  "action1_connector.exe": "Action1",
+  "action1_remote.exe": "Action1",
+  "action1_update.exe": "Action1",
+  "agent-installer-any.exe": "HeartbeatRM",
+  "agent-windows-amd64.exe": "Roster",
+  "agentmon.exe": "Kaseya (VSA)",
+  "allocentra-agent.exe": "Allocentra",
+  "alpemix.exe": "Alpemix",
+  "amon.exe": "Monitic",
+  "anydesk.exe": "AnyDesk",
+  "anyviewer.exe": "AnyViewer",
+  "appcore.exe": "GoToMyPC",
+  "aspia_client.exe": "Aspia",
+  "ateraagent.exe": "Atera",
+  "avcore.exe": "AnyViewer",
+  "beacon-agent.exe": "Beacon (Synertek)",
+  "bluetrait msp agent.exe": "Bluetrait",
+  "breeze-agent.exe": "BreezeRMM",
+  "breeze-backup.exe": "BreezeRMM",
+  "breeze-user-helper.exe": "BreezeRMM",
+  "breeze-watchdog.exe": "BreezeRMM",
+  "clboot32.exe": "VIZOR",
+  "cldist32.exe": "VIZOR",
+  "cldistsvc.exe": "VIZOR",
+  "clmeter32.exe": "VIZOR",
+  "clmetersvc.exe": "VIZOR",
+  "closeapp.exe": "VIZOR",
+  "cloudflared.exe": "CloudFlare Tunnel",
+  "cloudwksinstall.exe": "Faronics Deep Freeze",
+  "connectappsetup.exe": "Adobe Connect",
+  "controlr.agent.exe": "ControlR",
+  "controlr.agent.installer.exe": "ControlR",
+  "controlr.desktopclient.exe": "ControlR",
+  "coreagentservice.exe": "Faronics Core",
+  "cpuchk.exe": "VIZOR",
+  "dashboard-windows-amd64.exe": "Nezha",
+  "dephlp.exe": "InvGate",
+  "dfserv.exe": "Faronics Deep Freeze",
+  "dfservex.exe": "Faronics Deep Freeze",
+  "dfstd.exe": "Faronics Deep Freeze",
+  "dfstdinstall.exe": "Faronics Deep Freeze",
+  "dfwks.exe": "Faronics Deep Freeze",
+  "docconnect.agent.exe": "TrustConnect",
+  "duet.exe": "Duet Display",
+  "duetdisp.exe": "Duet Display",
+  "duetsetup.exe": "Duet Display",
+  "endar.exe": "Endar",
+  "faronicscoreagent.exe": "Faronics Core",
+  "faronicsdeployagent.exe": "Faronics Deploy",
+  "faronicssa.exe": "Faronics Deploy",
+  "fistudentagent.exe": "Faronics Insight",
+  "fistudentsvc.exe": "Faronics Insight",
+  "fistudentui.exe": "Faronics Insight",
+  "fleetdeck-agent.exe": "FleetDeck.io",
+  "fleetdeck_agent_svc.exe": "FleetDeck.io",
+  "frcserver.exe": "Faronics Deploy",
+  "freshservice.discoveryprobe.autoflush.exe": "Freshservice",
+  "freshservice.discoveryprobe.oidlibrarypuller.exe": "Freshservice",
+  "freshservice.discoveryprobe.progressbar.exe": "Freshservice",
+  "freshservice.discoveryprobe.scanservice.exe": "Freshservice",
+  "freshservice.discoveryprobe.window.exe": "Freshservice",
+  "fsagentautoupdate.exe": "Freshservice",
+  "fsagentcrashstatusupdater.exe": "Freshservice",
+  "fsagentservice.exe": "Freshservice",
+  "fsprobecrashstatusupdater.exe": "Freshservice",
+  "fsprobereporter.exe": "Freshservice",
+  "fsscheduler.exe": "Freshservice",
+  "fssinstaller.exe": "Faronics Deploy",
+  "fswmiscanner.exe": "Freshservice",
+  "fwa_ui_agent.exe": "Faronics Deploy",
+  "fwaservice.exe": "Faronics Deploy",
+  "g2comm.exe": "GoToMyPC",
+  "g2fileh.exe": "GoToMyPC",
+  "g2host.exe": "GoToMyPC",
+  "g2m_download.exe": "GoToMyPC",
+  "g2mainh.exe": "GoToMyPC",
+  "g2mchat.exe": "GoToMyPC",
+  "g2mcodecinstextractor.exe": "GoToMyPC",
+  "g2mcomm.exe": "GoToMyPC",
+  "g2mcoreinstextractor.exe": "GoToMyPC",
+  "g2mfeedback.exe": "GoToMyPC",
+  "g2minstaller.exe": "GoToMyPC",
+  "g2minstallerextractor.exe": "GoToMyPC",
+  "g2minsthigh.exe": "GoToMyPC",
+  "g2mlauncher.exe": "GoToMyPC",
+  "g2mmatchmaking.exe": "GoToMyPC",
+  "g2mmaterials.exe": "GoToMyPC",
+  "g2mpolling.exe": "GoToMyPC",
+  "g2mqanda.exe": "GoToMyPC",
+  "g2mrecorder.exe": "GoToMyPC",
+  "g2mscrutil64.exe": "GoToMyPC",
+  "g2msessioncontrol.exe": "GoToMyPC",
+  "g2mstart.exe": "GoToMyPC",
+  "g2mtesting.exe": "GoToMyPC",
+  "g2mtranscoder.exe": "GoToMyPC",
+  "g2mui.exe": "GoToMyPC",
+  "g2muninstall.exe": "GoToMyPC",
+  "g2mupload.exe": "GoToMyPC",
+  "g2mvideoconference.exe": "GoToMyPC",
+  "g2mview.exe": "GoToMyPC",
+  "g2printh.exe": "GoToMyPC",
+  "g2quick.exe": "GoToMyPC",
+  "g2svc.exe": "GoToMyPC",
+  "g2tray.exe": "GoToMyPC",
+  "getscreen.exe": "GetScreen",
+  "gopcsrv.exe": "GoToMyPC",
+  "gorelo.rmm.setup.exe": "Gorelo RMM",
+  "goto.exe": "GoToMyPC",
+  "gotoscrutils.exe": "GoToMyPC",
+  "hbrm-updater-x64.exe": "HeartbeatRM",
+  "hbrm-x64.exe": "HeartbeatRM",
+  "helpwire quick.exe": "HelpWire",
+  "helpwire.exe": "HelpWire",
+  "hoptodesk.exe": "HopToDesk",
+  "httpget.exe": "VIZOR",
+  "httppush.exe": "VIZOR",
+  "hypersnap.exe": "NetSupport Manager",
+  "id_tray.exe": "iDrive",
+  "idriveeclassic.exe": "iDrive",
+  "idrivewinsetup.exe": "iDrive",
+  "immyagent.exe": "ImmyBot",
+  "immybot.agent.ephemeral.exe": "ImmyBot",
+  "immyupdater.exe": "ImmyBot",
+  "insightinstaller.exe": "Faronics Insight",
+  "insightinstallerstudent.exe": "Faronics Insight",
+  "insightinstallerteacher.exe": "Faronics Insight",
+  "installcore.exe": "RemotePulse",
+  "installshield setup.exe": "ManageEngine ServiceDesk Plus",
+  "invgate-ed.exe": "InvGate",
+  "invgateassetsrd.exe": "InvGate",
+  "invgaterd.exe": "InvGate",
+  "iprangecalculator.exe": "Freshservice",
+  "itagentrmmsender.exe": "IT Agent",
+  "itagentrmmsendersl.exe": "IT Agent",
+  "itagentrmmsenderupdater.exe": "IT Agent",
+  "kaupdhlp.exe": "Kaseya (VSA)",
+  "kausrtsk.exe": "Kaseya (VSA)",
+  "komari-agent.exe": "Komari",
+  "komari.exe": "Komari",
+  "lavawallwin.exe": "Lavawall",
+  "level.exe": "Level",
+  "lightrmmagentservice.exe": "LightRmmAgent",
+  "lmiguardiansvc.exe": "LogMeIn",
+  "lmiignition.exe": "LogMeIn",
+  "loclx.exe": "LocalXpose",
+  "logmein.exe": "LogMeIn",
+  "logmeinsystray.exe": "LogMeIn",
+  "ls rmm worker.exe": "LS RMM",
+  "ls rmm.exe": "LS RMM",
+  "luedit.exe": "VIZOR",
+  "luguard.exe": "VIZOR",
+  "lulogon.exe": "VIZOR",
+  "lunixar.exe": "Lunixar",
+  "lusmbios32.exe": "VIZOR",
+  "lutinfow32.exe": "VIZOR",
+  "manageengine_servicedesk_plus.exe": "ManageEngine ServiceDesk Plus",
+  "meshagent.exe": "MeshCentral",
+  "minirmmagent.exe": "Mini RMM Agent",
+  "modulesupgrademgr.exe": "Faronics Deploy",
+  "moniticinstaller.exe": "Monitic",
+  "mousewithoutborders.exe": "Mouse Without Borders",
+  "mqmailintegration.exe": "VIZOR",
+  "mremote-agent.exe": "Mremote",
+  "mstsc.exe": "mstsc.exe (Microsoft Remote Desktop Connection)",
+  "netbird-ui.exe": "NetBird",
+  "netbird.exe": "NetBird",
+  "netbird_installer.exe": "NetBird",
+  "netmaster_client.exe": "NetMaster",
+  "nexusrmm.exe": "Nexus RMM (Scogo)",
+  "nezha-agent.exe": "Nezha",
+  "niniteone.exe": "Ninite Pro (Ninite Agent)",
+  "notificationhelper.exe": "Faronics Deploy",
+  "nsecds.exe": "Ping32",
+  "nsecrts.exe": "Ping32",
+  "nuke32.exe": "VIZOR",
+  "nvda.exe": "NVDA (Non-Visual Desktop Access)",
+  "nvda_service.exe": "NVDA (Non-Visual Desktop Access)",
+  "obliance-agent.exe": "Obliance",
+  "opale-agent.exe": "Opale",
+  "opendesk-rmm-agent.exe": "OpenDesk RMM Agent",
+  "openuem-agent-setup.exe": "OpenUEM",
+  "opsbridgeagent.exe": "OpsBridge Agent",
+  "parsecd.exe": "Parsec",
+  "pidupdater.exe": "VIZOR",
+  "pixoit-agent.exe": "BreezeRMM",
+  "plink.exe": "Freshservice",
+  "prep64.exe": "VIZOR",
+  "proxiport.exe": "ProxiPort",
+  "radmin.exe": "RAdmin",
+  "rcclient.exe": "AnyViewer",
+  "rcservice.exe": "AnyViewer",
+  "rdclient.exe": "RdViewer",
+  "rdserver.exe": "RdViewer",
+  "rdservice.exe": "RdViewer",
+  "recycler.exe": "VIZOR",
+  "regapps.exe": "VIZOR",
+  "remcmdstub.exe": "NetSupport Manager",
+  "remoteagentagent.exe": "RemoteAgentAgent",
+  "remotedesktopmanager.exe": "Devolutions Remote Desktop Manager",
+  "remotely_agent.exe": "Remotely",
+  "remotely_desktop.exe": "Remotely",
+  "remoting_host.exe": "Chrome Remote Desktop",
+  "remsupp.exe": "RemSupp",
+  "remsupp_setup_x64.exe": "RemSupp",
+  "rg_supervision.exe": "RG System (RG Supervision)",
+  "rmmmaxagentservice.exe": "RMMmax",
+  "rmmmaxagentsetup.exe": "RMMmax",
+  "rodexagent.exe": "Rodex RMM",
+  "rserver3.exe": "RAdmin",
+  "rustdesk.exe": "RustDesk",
+  "screancap.exe": "AnyViewer",
+  "selfupdater.exe": "VIZOR",
+  "sentinel-agent.exe": "Sentinel RMM",
+  "setme_client.exe": "SetMe PRO",
+  "stahelper.exe": "Faronics Insight",
+  "stifler.clientapp.exe": "StifleR (2Pint Software)",
+  "studentsvc.exe": "Faronics Insight",
+  "supremosystem.exe": "Supremo",
+  "teamviewer.exe": "TeamViewer",
+  "teleport connect.exe": "Teleport Connect",
+  "teramind-remover.exe": "Teramind",
+  "teramind.setup.remover.exe": "Teramind",
+  "teramind.setup.ui.exe": "Teramind",
+  "teramind.setup.uiarm.exe": "Teramind",
+  "teramind.setup.updater.exe": "Teramind",
+  "tiagent.exe": "TiFLUX",
+  "tinunattendedmodule.exe": "SetMe PRO",
+  "tiservice.exe": "TiFLUX",
+  "tiupdateservice.exe": "TiFLUX",
+  "tmagentsvc.exe": "Teramind",
+  "topiad.exe": "Vicarius vRx",
+  "trustconnectagent.exe": "TrustConnect",
+  "uninstallstatusupdater.exe": "Freshservice",
+  "unirmm.exe": "UniSystem RMM",
+  "update-shim.exe": "Teramind",
+  "upload.exe": "VIZOR",
+  "vecwait.exe": "VIZOR",
+  "vnconfigutils.exe": "VIZOR",
+  "vnldriverinstaller.exe": "VIZOR",
+  "vnlselfupdate.exe": "VIZOR",
+  "wesvc.exe": "Controlio",
+  "winchk32.exe": "VIZOR"
+ },
+ "rmm_artifacts": [
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Getscreen.me\\session.inf",
+   "tool": "GetScreen"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\rmm\\agent.exe",
+   "tool": "Go Mini RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\rmm\\config.json",
+   "tool": "Go Mini RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Vicarius\\Topia\\Trace\\TopiaTrace.log",
+   "tool": "Vicarius vRx"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Vicarius\\Topia\\Topia.config",
+   "tool": "Vicarius vRx"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Vicarius\\topiaInstaller.log",
+   "tool": "Vicarius vRx"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Vicarius\\Topia\\topiad.exe",
+   "tool": "Vicarius vRx"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.AppManagement.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.DeviceChat.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.IpAddressDetector.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.ScreenCapture.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.ScriptRunner.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.ServerMonitor.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.ShellCommand.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.SystemProfiler.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.SystemSecurityManagement.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.WindowsChecker.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Plugins\\Downloads\\Gorelo.RemoteManagement.WindowsPatchManagement.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\RMMAgent\\Gorelo.RemoteManagement.Agent\\Gorelo.RemoteManagement.Agent.exe",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Agent\\Shell\\Gorelo.RemoteManagement.Shell\\Gorelo.RemoteManagement.Shell.exe",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Installer\\Downloads\\Gorelo.RemoteManagement.Agent.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Installer\\Downloads\\Gorelo.RemoteManagement.Shell.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Installer\\Downloads\\Gorelo.Rmm.Installer.Handler.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Installer\\Downloads\\Gorelo.Rmm.Installer.zip",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Installer\\Gorelo.Rmm.Installer.Handler\\Gorelo.Rmm.Installer.Handler.exe",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Gorelo\\Installer\\Gorelo.Rmm.Installer\\Gorelo.Rmm.Installer.exe",
+   "tool": "Gorelo RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Bluetrait Agent\\Bluetrait MSP Agent.exe",
+   "tool": "Bluetrait"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Bluetrait Agent\\BluetraitUserAgent.exe",
+   "tool": "Bluetrait"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Bluetrait Agent\\config.db",
+   "tool": "Bluetrait"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Bluetrait Agent\\config.json",
+   "tool": "Bluetrait"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Bluetrait Agent\\libraries\\paexec.exe",
+   "tool": "Bluetrait"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Parsec\\parsecd.exe",
+   "tool": "Parsec"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Parsec\\pservice.exe",
+   "tool": "Parsec"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Parsec\\teams.exe",
+   "tool": "Parsec"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Remotely\\Remotely_Agent.exe",
+   "tool": "Remotely"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Remotely\\Desktop\\Remotely_Desktop.exe",
+   "tool": "Remotely"
+  },
+  {
+   "kind": "connection_log",
+   "path": "C:\\Program Files\\Remotely\\ConnectionInfo.json",
+   "tool": "Remotely"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Remotely\\etag.txt",
+   "tool": "Remotely"
+  },
+  {
+   "kind": "trace",
+   "path": "%TEMP%\\Remotely_Install.txt",
+   "tool": "Remotely"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\RemotePulseAgent\\InstallCore.exe",
+   "tool": "RemotePulse"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\RemotePulseAgent\\agent.ps1",
+   "tool": "RemotePulse"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\RemotePulseAgent\\defender-exclude.ps1",
+   "tool": "RemotePulse"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\RemotePulseAgent\\install.ps1",
+   "tool": "RemotePulse"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\RemotePulseAgent\\install.cmd",
+   "tool": "RemotePulse"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\LightRmmAgent\\machine.id",
+   "tool": "LightRmmAgent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\2Pint Software\\StifleR Client\\TwoPint.ConfigEditor.Wpf\\TwoPint.ConfigEditor.Wpf.exe",
+   "tool": "StifleR (2Pint Software)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Roster\\agent.exe",
+   "tool": "Roster"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Roster\\agent.yaml",
+   "tool": "Roster"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Roster\\agent-state.json",
+   "tool": "Roster"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Common Files\\NSEC\\NSecRTS.exe",
+   "tool": "Ping32"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Common Files\\NSEC\\PCinfo.dll",
+   "tool": "Ping32"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Common Files\\NSEC\\NSecRTS.exe",
+   "tool": "Ping32"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\NSEC\\cache.ini",
+   "tool": "Ping32"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Common Files\\NSecAgent\\data\\recordcached.db",
+   "tool": "Ping32"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Teleport Connect\\Teleport Connect.exe",
+   "tool": "Teleport Connect"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Teleport Connect\\resources\\bin\\tsh.exe",
+   "tool": "Teleport Connect"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Monitic\\agent.exe",
+   "tool": "Monitic"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Monitic\\amon.exe",
+   "tool": "Monitic"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Monitic\\conf.json",
+   "tool": "Monitic"
+  },
+  {
+   "kind": "trace",
+   "path": "%USERPROFILE%\\Desktop\\MoniticInstaller.exe",
+   "tool": "Monitic"
+  },
+  {
+   "kind": "trace",
+   "path": "%CD%\\installer.zip",
+   "tool": "Monitic"
+  },
+  {
+   "kind": "trace",
+   "path": "%CD%\\conf.json",
+   "tool": "Monitic"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\nezha\\nezha-agent.exe",
+   "tool": "Nezha"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\nezha\\config.yml",
+   "tool": "Nezha"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Faronics\\Faronics Core\\Workstation Agent\\FaronicsCoreAgent.exe",
+   "tool": "Faronics Core"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Faronics\\Faronics Core\\Workstation Agent\\CoreAgentService.exe",
+   "tool": "Faronics Core"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Faronics\\FCAForStartupMonitor.msi",
+   "tool": "Faronics Core"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Kaseya\\api\\v1.0\\logs\\",
+   "tool": "Kaseya (VSA)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Kaseya\\api\\v1.5\\endpoint\\logs",
+   "tool": "Kaseya (VSA)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Kaseya\\api\\v1.5\\endpoints\\logs",
+   "tool": "Kaseya (VSA)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Kaseya\\WebPages\\install\\makecert.txt",
+   "tool": "Kaseya (VSA)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Komari\\komari-agent.exe",
+   "tool": "Komari"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Komari\\nssm.exe",
+   "tool": "Komari"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\komari\\agent",
+   "tool": "Komari"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Techinline Ltd\\SetMe Unattended\\Client\\SetMe_Client.exe",
+   "tool": "SetMe PRO"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\SetMe Client",
+   "tool": "SetMe PRO"
+  },
+  {
+   "kind": "connection_log",
+   "path": "%PROGRAMDATA%\\AMMYY\\access.log",
+   "tool": "Ammyy Admin"
+  },
+  {
+   "kind": "trace",
+   "path": "%BINARY_PATH%\\AA_v3.log",
+   "tool": "Ammyy Admin"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\OpenUEM Agent\\config\\openuem.ini",
+   "tool": "OpenUEM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\OpenUEM Agent\\logs\\openuem-log.txt",
+   "tool": "OpenUEM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\PDQ\\PDQConnectAgent\\PDQConnectAgent.db-journal",
+   "tool": "PDQ Connect"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\NetMaster\\NetMaster_Client.exe",
+   "tool": "NetMaster"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\NetMaster\\config.ini",
+   "tool": "NetMaster"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\NetMaster\\log.txt",
+   "tool": "NetMaster"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Faronics\\Insight Student\\FIStudentSvc.exe",
+   "tool": "Faronics Insight"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Faronics\\Insight Student\\FIStudentAgent.exe",
+   "tool": "Faronics Insight"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Faronics\\Insight Student\\FIStudentUI.exe",
+   "tool": "Faronics Insight"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Faronics\\Insight Student\\STAHelper.exe",
+   "tool": "Faronics Insight"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Faronics\\Insight Teacher\\STAHelper.exe",
+   "tool": "Faronics Insight"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\OblianceAgent\\obliance-agent.exe",
+   "tool": "Obliance"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\OblianceAgent\\obliance-tray.exe",
+   "tool": "Obliance"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\OblianceAgent\\obliance-watchdog.exe",
+   "tool": "Obliance"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\OblianceAgent\\config.json",
+   "tool": "Obliance"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\OblianceAgent\\agent.log",
+   "tool": "Obliance"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\OblianceAgent\\watchdog.json",
+   "tool": "Obliance"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Mesh Agent\\MeshAgent.exe",
+   "tool": "MeshCentral"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Mesh Agent\\MeshAgent.msh",
+   "tool": "MeshCentral"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Miradore\\OnlineClient\\bin\\7z.dll",
+   "tool": "Miradore"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\TiService.exe",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\TiUpdateService.exe",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\TiUpdateService.exe.config",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\si.exe",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\si.pdb",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\TiUpdateService.pdb",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\desktop\\TiAgent.exe",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\desktop\\TiAgent.exe.config",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\desktop\\TiAgent.pdb",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\desktop\\en\\TiAgent.resources.dll",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\desktop\\pt-BR\\TiAgent.resources.dll",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\desktop\\es\\TiAgent.resources.dll",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\ultravnc\\driver\\xp64\\driver\\mv2.dll",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\7zip\\7z.exe",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\7zip\\7z.dll",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\7zip\\7zCon.sfx",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\tar\\tar.exe",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\tar\\libiconv-2.dll",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\tar\\libintl-2.dll",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\sas_generation.reg",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\sas_registry.reg",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\sshHostKey.reg",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\dependencies\\safemode_reboot.reg",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\TiFLUX\\scripts\\README",
+   "tool": "TiFLUX"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\temp_phw",
+   "tool": "PChelpware"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\rmmmax\\AgentService\\RMMmaxAgentService.exe",
+   "tool": "RMMmax"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\RMMmax\\AgentService\\activity.log",
+   "tool": "RMMmax"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Breeze\\breeze-agent.exe",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Breeze\\breeze-watchdog.exe",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Breeze\\breeze-user-helper.exe",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Breeze\\breeze-backup.exe",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Breeze\\scripts\\install\\install-windows.ps1",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Breeze\\agent.env",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Breeze\\secrets.yaml",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Breeze\\logs\\agent.log",
+   "tool": "BreezeRMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\HopToDesk\\HopToDesk.exe",
+   "tool": "HopToDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\HopToDesk\\privacyhelper.exe",
+   "tool": "HopToDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\HopToDesk\\PrivacyMode.dll",
+   "tool": "HopToDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\HopToDesk\\sciter.dll",
+   "tool": "HopToDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Level\\level.exe",
+   "tool": "Level"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Level\\osqueryi.exe",
+   "tool": "Level"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Level\\level.log",
+   "tool": "Level"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\FleetDeck Agent\\fleetdeck_agent_svc.exe",
+   "tool": "FleetDeck.io"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\N-able Technologies\\Windows Agent\\bin\\agent.exe",
+   "tool": "N-able N-central"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Msp Agent\\msp-agent-core.exe",
+   "tool": "N-able N-central"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\TrustConnect Agent\\TrustConnectAgent.exe",
+   "tool": "TrustConnect"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\TrustConnect Agent\\config.json",
+   "tool": "TrustConnect"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\RemotePC\\RemotePCUIU.exe",
+   "tool": "Access Remote PC"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\RMMAgent\\client_id.bin",
+   "tool": "RMMCRAT"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\RMMAgent\\credentials.dat",
+   "tool": "RMMCRAT"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\RMMAgent\\packages\\Notepad++.exe",
+   "tool": "RMMCRAT"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\RemoteAgent\\RemoteAgentAgent.exe",
+   "tool": "RemoteAgentAgent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\RemoteAgent\\config.json",
+   "tool": "RemoteAgentAgent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ProxiPort\\proxiport.exe",
+   "tool": "ProxiPort"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ProxiPort\\proxiport.conf",
+   "tool": "ProxiPort"
+  },
+  {
+   "kind": "connection_log",
+   "path": "%PROGRAMDATA%\\AnyDesk\\ad_svc.trace",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "connection_log",
+   "path": "%PROGRAMDATA%\\AnyDesk\\connection_trace.txt",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "connection_log",
+   "path": "%APPDATA%\\AnyDesk\\connection_trace.txt",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\AnyDesk\\ad.trace",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\AnyDesk\\user.conf",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\AnyDesk\\service.conf",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\AnyDesk\\service.conf",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\AnyDesk\\system.conf",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\AnyDesk\\system.conf",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp\\AnyDesk.lnk",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\AnyDesk\\Uninstall AnyDesk.lnk",
+   "tool": "AnyDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\Splashtop\\Temp\\log\\FTCLog.txt",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\log\\agent_log.txt",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\log\\SPLog.txt",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\log\\svcinfo.txt",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\log\\sysinfo.txt",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\SRService.exe",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\SRAgent.exe",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Software Updater\\SSUAgent.exe",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\SRUtility.exe",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\SRFeature.exe",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Splashtop\\Splashtop Remote\\Server\\db\\SRAgent.sqlite3",
+   "tool": "Splashtop"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Lunixar\\Lunixar.dll",
+   "tool": "Lunixar"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Lunixar\\Lunixar.Agent.Core.dll",
+   "tool": "Lunixar"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Lunixar\\LunixarRemote.exe",
+   "tool": "Lunixar"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Lunixar\\LunixarRemote.dll",
+   "tool": "Lunixar"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Lunixar\\LunixarUpdater.exe",
+   "tool": "Lunixar"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Lunixar\\LunixarUpdater.dll",
+   "tool": "Lunixar"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\FSAgentService.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\FSAgentAutoUpdate.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\FSAgentCrashStatusUpdater.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\FSWmiScanner.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\AgentInstaller.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\FSUtil.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\Newtonsoft.Json.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\log4net.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\Microsoft.Win32.TaskScheduler.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\settings.conf",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshdesk\\Freshservice Discovery Agent\\fslogger.xml",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.ScanService.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.Window.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\AutoUpdate.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.AutoFlush.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.OIDLibraryPuller.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.ProgressBar.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\FSProbeReporter.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\FSProbeCrashStatusUpdater.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\UninstallStatusUpdater.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\FSScheduler.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\FSWmiScanner.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\IPRangeCalculator.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\plink.exe",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.ScanService.exe.config",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.Model.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.PostMan.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.GlobalSettings.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.Linux.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.Scanner.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.DiscoveryProbe.UtilitiesWrapper.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.Discovery.SNMP.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.Discovery.Utilities.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Freshservice.Integrations.SCCM.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Vim25Service.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Renci.SshNet.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\SnmpSharpNet.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\System.Data.SQLite.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\SQLite.Interop.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\bin\\Microsoft.Win32.TaskScheduler.dll",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\db\\freshservice_discovery.db",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\conf\\Configurations.json",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\conf\\fslogger.xml",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\conf\\fsautoupdatelogger.xml",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\nmap\\nmap-service-probes",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\scan\\windows_scripts\\ListADComputers.vbs",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\scan\\windows_scripts\\ListDomains.vbs",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\scan\\windows_scripts\\GetComputerInfo.vbs",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\scan\\unix_scripts\\unix_ssh_scan.sh",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\Uninstall.bat",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Freshworks\\FreshServiceProbe\\MsiUpdater.vbs",
+   "tool": "Freshservice"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\CLBOOT32.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Vector\\Asset Management Client\\CLBOOT32.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\CLDIST32.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\CLDISTSVC.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\clMeter32.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\clMeterSvc.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\HTTPGet.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\HTTPPush.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\WINCHK32.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\regapps.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\lutinfow32.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\LuSMBIOS32.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\LuLogon.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\LUGuard.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\LUEDIT.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\SelfUpdater.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\VnlSelfUpdate.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\VNLDriverInstaller.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\PidUpdater.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\cpuchk.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\upload.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\NUKE32.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\Recycler.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\closeapp.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\VECWAIT.EXE",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Vector\\Asset Management Client\\Prep64.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Vector Networks Limited\\LANutil32 Suite\\clboot32.exe",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\luhboot.bat",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\winchk.dat",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\LUCLIENT.INI",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\LUCLIENT.MOD",
+   "tool": "VIZOR"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Opale\\opale-agent.exe",
+   "tool": "Opale"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Opale\\config.json",
+   "tool": "Opale"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Opale\\state.json",
+   "tool": "Opale"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Opale\\agent.log",
+   "tool": "Opale"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\{4CEC2908-5CE4-48F0-A717-8FC833D8017A}\\config",
+   "tool": "Teramind"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\{4CEC2908-5CE4-48F0-A717-8FC833D8017A}\\updates\\rundll32.exe.config",
+   "tool": "Teramind"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Teramind Agent\\config",
+   "tool": "Teramind"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Package Cache\\.unverified\\agent",
+   "tool": "Teramind"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\JWrapper-Remote Access\\",
+   "tool": "SimpleHelp"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\JWrapper-SimpleSetup\\",
+   "tool": "SimpleHelp"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Beacon\\beacon-agent.exe",
+   "tool": "Beacon (Synertek)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Beacon\\credential.json",
+   "tool": "Beacon (Synertek)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Beacon\\agent.log",
+   "tool": "Beacon (Synertek)"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\loclx\\config.yaml",
+   "tool": "LocalXpose"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Microsoft Garage\\Mouse without Borders\\MouseWithoutBorders.exe",
+   "tool": "Mouse Without Borders"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Microsoft Garage\\Mouse without Borders\\MouseWithoutBordersSvc.exe",
+   "tool": "Mouse Without Borders"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Microsoft Garage\\Mouse without Borders\\MouseWithoutBordersHelper.exe",
+   "tool": "Mouse Without Borders"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-agent",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-win32-service.bat",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-inventory",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-netdiscovery",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-netinventory",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-esx",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-injector",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\glpi-remote",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\perl.exe",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\perl\\bin\\wperl.exe",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\etc\\agent.cfg",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\GLPI-Agent\\logs\\glpi-agent.log",
+   "tool": "GLPI Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Borealis\\Agent.exe",
+   "tool": "Borealis"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Borealis\\agent.json",
+   "tool": "Borealis"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Borealis\\Logs\\Agent\\agent.log",
+   "tool": "Borealis"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Faronics\\Faronics Deploy Agent\\FaronicsDeployAgent.exe",
+   "tool": "Faronics Deploy"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Faronics\\Faronics Deploy Agent\\FWAService.exe",
+   "tool": "Faronics Deploy"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Faronics\\Faronics Deploy Agent\\FWA_UI_Agent.exe",
+   "tool": "Faronics Deploy"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Faronics\\Faronics Deploy Agent\\FRCServer.exe",
+   "tool": "Faronics Deploy"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Faronics\\StorageSpace\\FWA\\CloudAgentLogs.LOG",
+   "tool": "Faronics Deploy"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Faronics\\StorageSpace\\FWA\\Logs\\FWASvc.log",
+   "tool": "Faronics Deploy"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\RustDesk Tray.lnk",
+   "tool": "RustDesk"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Aspia\\Client\\qt.conf",
+   "tool": "Aspia"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Faronics\\Deep Freeze\\DFServ.exe",
+   "tool": "Faronics Deep Freeze"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Faronics\\Deep Freeze\\DFServEx.exe",
+   "tool": "Faronics Deep Freeze"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Faronics\\Deep Freeze\\DFWks.exe",
+   "tool": "Faronics Deep Freeze"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\SentinelAgent\\sentinel-agent.exe",
+   "tool": "Sentinel RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "%LOCALAPPDATA%\\Alpemix\\Alpemix.ini",
+   "tool": "Alpemix"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\{E0E95C6C-F194-4846-928D-E5538022226D}\\",
+   "tool": "Controlio"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\bsag\\bma\\bma.exe",
+   "tool": "baramundi Management Suite"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\NVDA\\nvda.exe",
+   "tool": "NVDA (Non-Visual Desktop Access)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\NVDA\\nvda.exe",
+   "tool": "NVDA (Non-Visual Desktop Access)"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Temp\\ScreenConnect.ClientSetup.msi",
+   "tool": "ScreenConnect"
+  },
+  {
+   "kind": "connection_log",
+   "path": "%LOCALAPPDATA%\\Devolutions\\RemoteDesktopManager\\Connections.log",
+   "tool": "Devolutions Remote Desktop Manager"
+  },
+  {
+   "kind": "connection_log",
+   "path": "%LOCALAPPDATA%\\Devolutions\\RemoteDesktopManager[GUID]\\Mru.xml",
+   "tool": "Devolutions Remote Desktop Manager"
+  },
+  {
+   "kind": "connection_log",
+   "path": "%LOCALAPPDATA%\\Devolutions\\RemoteDesktopManager\\Connections.db",
+   "tool": "Devolutions Remote Desktop Manager"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\MiniRMM\\MiniRmmAgent.exe",
+   "tool": "Mini RMM Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\MiniRMM\\SmartScreenTest.ps1",
+   "tool": "Mini RMM Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\MiniRMM\\Invoke-AVExclusions.ps1",
+   "tool": "Mini RMM Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ATERA Networks\\AteraAgent\\Packages\\AgentPackageRunCommandInteractive\\log.txt",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ATERA Networks\\AteraAgent\\AteraAgent.exe",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Atera Networks\\AlphaAgent.exe",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ATERA Networks\\AteraAgent\\Packages\\AgentPackageSTRemote\\AgentPackageSTRemote.exe",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ATERA Networks\\AteraAgent\\Packages\\AgentPackageMonitoring\\AgentPackageMonitoring.exe",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ATERA Networks\\AteraAgent\\Packages\\AgentPackageHeartbeat\\AgentPackageHeartbeat.exe",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ATERA Networks\\AteraAgent\\Packages\\AgentPackageFileExplorer\\AgentPackageFileExplorer.exe",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\ATERA Networks\\AteraAgent\\Packages\\AgentPackageRunCommandInteractive\\AgentPackageRunCommandInteractive.exe",
+   "tool": "Atera"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\InvGate-ED.exe",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\DepHlp.exe",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\files\\InvGateAssetsRD.exe",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\files\\InvGateRD.exe",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\files\\sas.dll",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\Software Matt.dll",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\InvClient-Log.txt",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\logs\\InvClient-Log.txt",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\logs\\InvClient-Log_SoftwareMet.txt",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\logs\\InvClient-Log_Service.txt",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\build.txt",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\invid",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\sm_rep.inv",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\sm_temp.inv",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\usbFiles\\usbLog.txt",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\4.002.004.ver",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\5.001.004.ver",
+   "tool": "InvGate"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\Netbird\\netbird.exe",
+   "tool": "NetBird"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\Netbird\\config.json",
+   "tool": "NetBird"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\bin\\netbird.msi",
+   "tool": "NetBird"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\bin\\OpenSSH.msi",
+   "tool": "NetBird"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\bin\\cis.vbs",
+   "tool": "NetBird"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\bin\\trm.zip",
+   "tool": "NetBird"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\temper\\trm",
+   "tool": "NetBird"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\host\\dmservice.exe",
+   "tool": "RdViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\host\\diskmgr.exe",
+   "tool": "RdViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\host\\cfg.ini",
+   "tool": "RdViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\host\\host.dat",
+   "tool": "RdViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\ImmyBotAgentService\\config.json",
+   "tool": "ImmyBot"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\TeamViewer\\Connections_incoming.txt",
+   "tool": "TeamViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\TeamViewer\\TVNetwork.log",
+   "tool": "TeamViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "%LOCALAPPDATA%\\Temp\\TeamViewer\\TV15Install.log",
+   "tool": "TeamViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\TeamViewer\\TeamViewer\\d\\d_Logfile\\.log",
+   "tool": "TeamViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "%LOCALAPPDATA%\\TeamViewer\\Database\\tvchatfilecache.db",
+   "tool": "TeamViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "%LOCALAPPDATA%\\TeamViewer\\RemotePrinting\\tvprint.db",
+   "tool": "TeamViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\TeamViewer.lnk",
+   "tool": "TeamViewer"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\0x101 Cyber Security\\NetLock RMM\\Comm Agent\\server_config.json",
+   "tool": "NetLock RMM"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\Program Files\\OpsBridge\\OpsBridgeAgent.exe",
+   "tool": "OpsBridge Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\OpsBridge\\agent_state.json",
+   "tool": "OpsBridge Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\OpsBridge\\agent.log",
+   "tool": "OpsBridge Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\OpsBridge\\install.log",
+   "tool": "OpsBridge Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "C:\\ProgramData\\OpsBridge\\.persisted_v4",
+   "tool": "OpsBridge Agent"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\GoTo\\Logs\\goto.log",
+   "tool": "GoToMyPC"
+  },
+  {
+   "kind": "trace",
+   "path": "%APPDATA%\\GoToMeeting\\G2M.exe",
+   "tool": "GoToMyPC"
+  }
+ ],
+ "schema": 1,
+ "sources": [
+  "curated",
+  "lolrmm",
+  "stalkerware"
+ ],
+ "spyware_names": {
+  "1topspy": "HelloSpy",
+  "absolutrack": "AbsoluTrack",
+  "ahmyth": "Ahmyth",
+  "aispyer": "AiSpyer",
+  "alltracker": "AllTracker",
+  "andrmonitor": "AndroidPolice",
+  "android007": "Android007",
+  "androidlost": "AndroidLost",
+  "androidmon": "AndroidPolice",
+  "androidmonitor": "AndroidMonitor",
+  "androidpolice": "AndroidPolice",
+  "androidspy": "AndroidSpy",
+  "androidspyapp": "AndroidSpyApp",
+  "androrat": "AndroRat",
+  "androspy": "AndroidSpy",
+  "antifurtodroid": "AntiFurtoDroid",
+  "appmia": "AppMia",
+  "appspy": "AppSpy",
+  "atispy": "WebWatcher",
+  "bakuf": "Tracku",
+  "blurspy": "BlurSpy",
+  "bosspy": "BosSpy",
+  "brunoespiao": "BrunoEspiao",
+  "buhsam": "Buhsam",
+  "bulgok": "Bulgok",
+  "callsmstracker": "CallSMSTracker",
+  "catwatchful": "CatWatchful",
+  "cellspy": "MyCellSpy",
+  "celltracker": "MobileTrackerFree",
+  "celspy": "mSpy",
+  "chyldmonitor": "OneSpy",
+  "clevguard": "ClevGuard",
+  "cocospy": "Cocospy",
+  "controlphone": "Bulgok",
+  "copy9": "TheTruthSpy",
+  "couplertracker": "CouplerTracker",
+  "curiosus": "Curiosus",
+  "cybernanny": "Reptilicus",
+  "ddiutilities": "HighsterMobile",
+  "discovenger": "Spynger",
+  "droidwatcher": "DroidWatcher",
+  "dromon": "AndroidPolice",
+  "eaglespy": "eagleSPY",
+  "easylogger": "EasyLogger",
+  "easyphonetrack": "EasyPhoneTrack",
+  "easyspy": "HighsterMobile",
+  "espiaoandroid": "EspiaoAndroid",
+  "evaspy": "EvaSpy",
+  "everspy": "Everspy",
+  "exactspy": "TheTruthSpy",
+  "eyezy": "mSpy",
+  "fakesys": "mSpy",
+  "familylocator": "OneLocator",
+  "findmykids": "FindMyKids",
+  "flashkeylog": "FlashKeylogger",
+  "flashkeylogger": "FlashKeylogger",
+  "flexispy": "FlexiSpy",
+  "fonemonitor": "Cocospy",
+  "fonetracker": "TheTruthSpy",
+  "foreverspy": "Metasploit",
+  "foxspy": "EspiaoAndroid",
+  "freeandroidspy": "FreeAndroidSpy",
+  "freespy": "AppSpy",
+  "freespyphone": "SpyAdvice",
+  "gpspy": "Trackplus",
+  "gpstrackerloki": "GPSTrackerLoki",
+  "guestspy": "TheTruthSpy",
+  "hellospy": "HelloSpy",
+  "hiddad": "SmartKeylogger",
+  "hiddensmstracker": "CallSMSTracker",
+  "highster": "HighsterMobile",
+  "highstermobile": "HighsterMobile",
+  "highsterspy": "HighsterMobile",
+  "hoverwatch": "Hoverwatch",
+  "ikeymonitor": "iKeyMonitor",
+  "imonitorspy": "iMonitorSpy",
+  "inospy": "TheTruthSpy",
+  "interguard": "WebWatcher",
+  "ispyoo": "TheTruthSpy",
+  "izkid": "Tracku",
+  "izspy": "Tracku",
+  "jjspy": "jjspy",
+  "jopsik": "MobileTool",
+  "kidlogger": "KidsShield",
+  "kidsecured": "mSpy",
+  "kidsguard": "ClevGuard",
+  "kidsshield": "KidsShield",
+  "letmespy": "LetMeSpy",
+  "lovespy": "LoveSpy",
+  "maglook": "MagMonitor",
+  "magmonitor": "MagMonitor",
+  "maxxspy": "HelloSpy",
+  "mcspy": "MyCellSpy",
+  "meuspy": "MeuSpy",
+  "minspy": "Cocospy",
+  "mobiispy": "HelloSpy",
+  "mobilefindfree": "AppSpy",
+  "mobilenanny": "PhoneSheriff",
+  "mobilespy": "MobileSpy",
+  "mobilespyio": "Fenced",
+  "mobiletrackerfree": "MobileTrackerFree",
+  "mobispy": "MobiSpy",
+  "mobistealth": "MobiStealth",
+  "mobrec": "Mrecorder",
+  "mobtool": "MobileTool",
+  "mocospy": "MocoSpy",
+  "monitorchecker": "AndroidPolice",
+  "monitorloverman": "MobileTrackerFree",
+  "monitorminor": "KidsShield",
+  "monitorultra": "MonitorUltra",
+  "mrecorder": "Mrecorder",
+  "msafely": "Msafely",
+  "mspyitaly": "mSpyitaly",
+  "mspyonline": "mSpy",
+  "mtrack": "MobileTrackerFree",
+  "multiverze": "CallSMSTracker",
+  "mxspy": "TheTruthSpy",
+  "mycellspy": "MyCellSpy",
+  "myspyapps": "MySpyApps",
+  "mzanzispy": "MzanziSpy",
+  "neatspy": "Cocospy",
+  "nemospy": "NemoSpy",
+  "neospy": "NeoSpy",
+  "netspy": "NetSpy",
+  "nexspy": "NexSpy",
+  "ogymogy": "TheOneSpy",
+  "onelocator": "OneLocator",
+  "onemonitar": "OneSpy",
+  "onespy": "OneSpy",
+  "ownspy": "OwnSpy",
+  "panspy": "PanSpy",
+  "patanspyapp": "PatanSpyApp",
+  "pctattletale": "pcTattletale",
+  "peektab": "PhoneSheriff",
+  "phonemonitor": "PhoneMonitor",
+  "phonesheriff": "PhoneSheriff",
+  "phonespector": "HighsterMobile",
+  "phonespy": "PhoneSpy",
+  "phonespying": "TheTruthSpy",
+  "phonetracker": "TheTruthSpy",
+  "phonetrackerbynumber": "OneLocator",
+  "phonsee": "mSpy",
+  "quizmo": "CallSMSTracker",
+  "rastreadordenamorado": "RastreadorDeNamorado",
+  "realtimespy": "RealtimeSpy",
+  "recomspy": "RecomSpy",
+  "refog": "Hoverwatch",
+  "remcmd": "LetMeSpy",
+  "reptilicus": "Reptilicus",
+  "retinaspy": "PhoneSheriff",
+  "retinax": "PhoneSheriff",
+  "riospy": "RioSPY",
+  "russcity": "AllTracker",
+  "s2mob": "Trackplus",
+  "safeguarde": "HighsterMobile",
+  "saferspy": "OwnSpy",
+  "safespy": "Cocospy",
+  "sap4mobile": "Trackplus",
+  "screamon": "SpyNote",
+  "secretcamrecorder": "SecretCamRecorder",
+  "securechildren": "mSpy",
+  "selfspy": "KidsShield",
+  "sentrypc": "SentryPC",
+  "shadowspy": "ShadowSpy",
+  "shadyspy": "ShadySpy",
+  "smartkeylogger": "SmartKeylogger",
+  "smforw": "SMSForward",
+  "smsforward": "SMSForward",
+  "snoopza": "Snoopza",
+  "spy24": "Spy24",
+  "spy2mobile": "Trackplus",
+  "spyadvice": "SpyAdvice",
+  "spyapp": "SpyApp",
+  "spyapp247": "SpyApp247",
+  "spyappghazi": "SpyAppGhazi",
+  "spybubble": "Hoverwatch",
+  "spybunker": "Android007",
+  "spydroid": "SpyDroid",
+  "spyera": "SpyEra",
+  "spyfly": "SpyFly",
+  "spyhide": "HelloSpy",
+  "spyhuman": "SpyHuman",
+  "spyic": "Cocospy",
+  "spyier": "Spyier",
+  "spyine": "Cocospy",
+  "spykontrol": "SpyKontrol",
+  "spylive360": "SpyLive360",
+  "spylix": "Spylix",
+  "spymasterpro": "SpyMasterPro",
+  "spymie": "Spymie",
+  "spymob": "Trackplus",
+  "spymug": "SpyMug",
+  "spynger": "Spynger",
+  "spynote": "SpyNote",
+  "spyone": "Spyone",
+  "spyoo": "NemoSpy",
+  "spyphone": "Msafely",
+  "spyphoneapp": "SpyPhoneApp",
+  "spyphonemobiletracker": "SpyphoneMobileTracker",
+  "spyrix": "EvaSpy",
+  "spysms": "SpySMS",
+  "spystealth": "SpyStealth",
+  "spytec": "SpyTec",
+  "spytek": "SpyTek",
+  "spytoapp": "SpyToApp",
+  "spytomobile": "Trackplus",
+  "spytrac": "KidsShield",
+  "spyxiz4": "XNSpy",
+  "spyxiz4me": "XNSpy",
+  "spyzee": "TheTruthSpy",
+  "spyzie": "Cocospy",
+  "spyzier": "Spyzier",
+  "stalkerware": "Stalkerware",
+  "stealthcell": "MobiStealth",
+  "surveilstar": "PanSpy",
+  "swiftmobilespy": "SwiftMobileSpy",
+  "talklog": "TalkLog",
+  "teensafe": "Cocospy",
+  "telcadoandroid": "KidsShield",
+  "theonespy": "TheOneSpy",
+  "thespyapp": "TheTruthSpy",
+  "thetruthspy": "TheTruthSpy",
+  "thewispy": "TheWiSpy",
+  "tifamily": "KidsShield",
+  "tispy": "KidsShield",
+  "tracerspy": "KidsShield",
+  "trackingsmart": "TrackingSmartphone",
+  "trackingsmartphone": "TrackingSmartphone",
+  "trackji": "Trackji",
+  "trackmobil": "MobileTrackerFree",
+  "trackmyphones": "TrackMyPhones",
+  "trackplus": "Trackplus",
+  "tracksmart": "TrackingSmartphone",
+  "tracku": "Tracku",
+  "trackview": "TrackView",
+  "triada": "KidsShield",
+  "ttspy": "jjspy",
+  "turbospy": "HighsterMobile",
+  "ultimatephonespy": "AndroidMonitor",
+  "umobix": "uMobix",
+  "viptelefonprogrami": "KidsShield",
+  "viptrack": "VIPTrack",
+  "webdetetive": "OwnSpy",
+  "webwatcher": "WebWatcher",
+  "wheresmydroid": "WheresMyDroid",
+  "wtspy": "WtSpy",
+  "xdspy": "XDSpy",
+  "xhunter": "xHunter",
+  "xnore": "Xnore",
+  "xnspy": "XNSpy",
+  "xoxospy": "BlurSpy",
+  "xploitspy": "XploitSPY",
+  "xyspy": "TheTruthSpy"
+ },
+ "spyware_processes": {
+  "hoverwatch.exe": "Hoverwatch",
+  "kgbspy.exe": "KGB Spy",
+  "realtime-spy.exe": "Realtime-Spy",
+  "spyagent.exe": "Spytech SpyAgent"
+ },
+ "stalkerware_domains": {
+  "12d60.appspot.com": "Trackplus",
+  "12d60.firebaseio.com": "Trackplus",
+  "13-5.org": "Trackplus",
+  "13-5.ru": "Trackplus",
+  "1ca43.appspot.com": "TheTruthSpy",
+  "1topspy.com": "HelloSpy",
+  "2mata.net": "Tracku",
+  "4-dot-all-tracker.appspot.com": "AllTracker",
+  "6-dot-all-tracker.appspot.com": "AllTracker",
+  "6kvses.com": "MobileTool",
+  "83dd4.appspot.com": "iKeyMonitor",
+  "8916f.appspot.com": "BlurSpy",
+  "89685.firebaseio.com": "Trackplus",
+  "97.logger.mobi": "EasyLogger",
+  "a-qa3.thd.cc": "mSpy",
+  "a-spy.com": "AndroidSpy",
+  "a.hw.cab": "Hoverwatch",
+  "a.hwa.cab": "Hoverwatch",
+  "a.syncvch.com": "Hoverwatch",
+  "a.thd.cc": "mSpy",
+  "a342f.appspot.com": "Unisafe",
+  "a71f4.firebaseio.com": "HighsterMobile",
+  "absolutesoftsystem.in": "AbsoluTrack",
+  "absolutestoreindia.com": "AbsoluTrack",
+  "ac480.firebaseio.com": "HighsterMobile",
+  "account.cellphone-remote-tracker.com": "HelloSpy",
+  "account.childsafetytrackerapp.com": "EasyLogger",
+  "account.logger.mobi": "EasyLogger",
+  "account.mobile-remote-tracker.com": "HelloSpy",
+  "account.refog.com": "Hoverwatch",
+  "account.spytomobile.com": "Trackplus",
+  "account.trackerplus.ru": "Trackplus",
+  "accounts.pgv4.com": "SpyApp",
+  "accounts.spyapp.ro": "SpyApp",
+  "activation.spytec.com": "SpyTec",
+  "admin.fenced.ai": "Fenced",
+  "admin.flexispy.com": "FlexiSpy",
+  "admin.nemospy.com": "NemoSpy",
+  "admin.webdetetive.com.br": "OwnSpy",
+  "affiliate.spyera.com": "SpyEra",
+  "aispyer.com": "AiSpyer",
+  "aivideoedit.com": "AiSpyer",
+  "aksoft.gq": "PhoneSpy",
+  "alert.bk128.com": "XNSpy",
+  "alert.xiz4me.com": "XNSpy",
+  "ali.panspy.com": "PanSpy",
+  "all-tracker.appspot.com": "AllTracker",
+  "all-tracker.firebaseio.com": "AllTracker",
+  "alltracker.org": "AllTracker",
+  "alog.umeng.com": "Cocospy",
+  "alospy.com": "HelloSpy",
+  "alter757.info": "mSpy",
+  "amon.android-monitor.ru": "AndroidPolice",
+  "amon1.android-monitor.ru": "AndroidPolice",
+  "analytics.trackview.net": "TrackView",
+  "and.info-taxi.info": "Trackplus",
+  "andmon.name": "AndroidPolice",
+  "android-api.umobix.com": "uMobix",
+  "android-apk.android-monitor.ru": "AndroidPolice",
+  "android-monitor.ru": "AndroidPolice",
+  "android-monitor1.android-monitor.ru": "AndroidPolice",
+  "android-police.android-monitor.ru": "AndroidPolice",
+  "android-police.ru": "AndroidPolice",
+  "android.chyldmonitor.com": "OneSpy",
+  "android.spy24.app": "Spy24",
+  "android.spytoapp.com": "SpyToApp",
+  "android.viptrack.ro": "VIPTrack",
+  "android007.com": "Android007",
+  "androidapk.biz": "SpyKontrol",
+  "androidlost.appspot.com": "AndroidLost",
+  "androidlost.com": "AndroidLost",
+  "androidlost.firebaseio.com": "AndroidLost",
+  "androidmonitor.com": "AndroidMonitor",
+  "androidspy.info": "XDSpy",
+  "anmon.android-monitor.ru": "AndroidPolice",
+  "anmon.name": "AndroidPolice",
+  "anmon.ru": "AndroidPolice",
+  "anmon.su": "AndroidPolice",
+  "anmon1.android-monitor.ru": "AndroidPolice",
+  "antifurtodroid.com": "AntiFurtoDroid",
+  "antitheft-88554.firebaseio.com": "AbsoluTrack",
+  "aovivo.foxspy.com.br": "EspiaoAndroid",
+  "ap.chyldmonitor.com": "OneSpy",
+  "api-project-285519687053.firebaseio.com": "TrackView",
+  "api-project-999803017449.firebaseio.com": "Cerberus",
+  "api.awarenesstechnologies.com": "WebWatcher",
+  "api.bytepioner.com": "CouplerTracker",
+  "api.childsafetytrackerapp.com": "EasyLogger",
+  "api.clevguard.com": "ClevGuard",
+  "api.corn-cob.com": "AiSpyer",
+  "api.cp.onemonitar.com": "OneSpy",
+  "api.findmykids.org": "FindMyKids",
+  "api.flexispy.com": "FlexiSpy",
+  "api.free-spy.com": "AppSpy",
+  "api.lifecircle.app": "TrackView",
+  "api.mobilebackup.biz": "NexSpy",
+  "api.mobilespy.at": "MobileSpy",
+  "api.mycellspy.com": "MyCellSpy",
+  "api.ogymogy.com": "TheOneSpy",
+  "api.seniorsafetyapp.com": "EasyLogger",
+  "api.snoopza.com": "Snoopza",
+  "api.spylix.com": "Spylix",
+  "api.stalkerware.app": "Stalkerware",
+  "api.thd.cc": "mSpy",
+  "api.trackview.lifecircle.app": "TrackView",
+  "api.ttspy.com": "jjspy",
+  "api007.foxspy.com.br": "EspiaoAndroid",
+  "api1.easydoc.info": "MobileTrackerFree",
+  "api3.easydoc.info": "MobileTrackerFree",
+  "apidemo.spylix.com": "Spylix",
+  "apispyhuman.com": "SpyHuman",
+  "apitest.awarenesstechnologies.com": "WebWatcher",
+  "apiv4.alter757.info": "mSpy",
+  "apk.mtf.re": "MobileTrackerFree",
+  "apk01.spytoapp.com": "SpyToApp",
+  "apk02.spytoapp.com": "SpyToApp",
+  "apk03.spytoapp.com": "SpyToApp",
+  "apk04.spytoapp.com": "SpyToApp",
+  "apk7.biz": "Tracku",
+  "apollospy.com": "Reptilicus",
+  "app-api.phonedata.me": "Cocospy",
+  "app-api.spyzie.com": "Cocospy",
+  "app.antifurtodroid.com": "AntiFurtoDroid",
+  "app.api.spyzie.wondershare.cn": "Cocospy",
+  "app.appspy.net": "AppSpy",
+  "app.appspyfree.com": "AppSpy",
+  "app.foreverspy.com": "Metasploit",
+  "app.freephonespy.net": "AppSpy",
+  "app.mobilespyfree.net": "AppSpy",
+  "app.onemonitar.com": "OneSpy",
+  "app.phonespying.com": "TheTruthSpy",
+  "app.snoopza.com": "Snoopza",
+  "app.xdspy.app": "XDSpy",
+  "app.xyspy.com": "TheTruthSpy",
+  "app2.snoopza.com": "Snoopza",
+  "appjiagu.com": "Cocospy",
+  "applispy.com": "SpyApp",
+  "appmia.com": "AppMia",
+  "appmia.com.es": "AppMia",
+  "appmia.fr": "AppMia",
+  "appmia.it": "AppMia",
+  "apprtc.appspot.com": "KidsShield",
+  "appspy-net.firebaseio.com": "AppSpy",
+  "appspy.com": "AppSpy",
+  "appspy.net": "AppSpy",
+  "appspyfree.com": "AppSpy",
+  "apptracker.net": "AppSpy",
+  "aps12.spyhuman.com": "SpyHuman",
+  "aps13.spyhuman.com": "SpyHuman",
+  "aps14.spyhuman.com": "SpyHuman",
+  "aps15.spyhuman.com": "SpyHuman",
+  "aps16.spyhuman.com": "SpyHuman",
+  "aps16042016.spyhuman.com": "SpyHuman",
+  "aps17.spyhuman.com": "SpyHuman",
+  "aps18data.securebackuponline.net": "SpyHuman",
+  "aps18file.securebackuponline.net": "SpyHuman",
+  "aps2.spyhuman.com": "SpyHuman",
+  "aps22.spyhuman.com": "SpyHuman",
+  "area.spyapp.ch": "SpyApp",
+  "asgard-f8c53.firebaseio.com": "GPSTrackerLoki",
+  "asgardtech.ru": "GPSTrackerLoki",
+  "ass.absolutesoftsystem.in": "AbsoluTrack",
+  "asset.bk128.com": "XNSpy",
+  "auto-forward.com": "HighsterMobile",
+  "autoforward-8433d.firebaseio.com": "HighsterMobile",
+  "autoforward.app": "HighsterMobile",
+  "autoforward.co": "HighsterMobile",
+  "awamisolution.com": "SmartKeylogger",
+  "awarenesstechnologies.com": "WebWatcher",
+  "awsapi.io": "iKeyMonitor",
+  "b.appjiagu.com": "Cocospy",
+  "b55y.net": "mSpy",
+  "back.brunoespiao.com.br": "BrunoEspiao",
+  "backup-a71f4.firebaseio.com": "HighsterMobile",
+  "backupsoft.eu": "KidsShield",
+  "bark-android-media.s3.amazonaws.com": "bark",
+  "bark.us": "bark",
+  "bbiindia.com": "LetMeSpy",
+  "bbrp.co": "mSpy",
+  "best-mobile-spy.com": "Cocospy",
+  "best-spy-apps.com": "Trackplus",
+  "bestcellphonespyapps.com": "HighsterMobile",
+  "beta-api.logger.mobi": "EasyLogger",
+  "beta.logger.mobi": "EasyLogger",
+  "beta.smstracker.com": "CallSMSTracker",
+  "beta.spyapp.ro": "SpyApp",
+  "bi.thd.cc": "mSpy",
+  "bill-msp.app": "mSpy",
+  "billing.chyldmonitor.com": "OneSpy",
+  "bincdi.6kvses.com": "MobileTool",
+  "bincdi.birxpk.com": "MobileTool",
+  "birxpk.com": "MobileTool",
+  "bk128.com": "XNSpy",
+  "blog.flexispy.com": "FlexiSpy",
+  "blurspy.com": "BlurSpy",
+  "bosspy.com": "BosSpy",
+  "br.loverman.net": "MobileTrackerFree",
+  "br.mobile-tracker-free.com": "MobileTrackerFree",
+  "br.pgv4.com": "SpyApp",
+  "br.refog.com": "Hoverwatch",
+  "brilliant-flame-585.firebaseio.com": "XNSpy",
+  "brunoespiao.com": "BrunoEspiao",
+  "brunoespiao.com.br": "BrunoEspiao",
+  "brunoespiao2.s3.amazonaws.com": "BrunoEspiao",
+  "buyeasyspy.com": "HighsterMobile",
+  "c-phone.ru": "Bulgok",
+  "c.appjiagu.com": "Cocospy",
+  "c1.panspy.com": "PanSpy",
+  "cabinet.ecohouse-eg.com": "Reptilicus",
+  "cabinet.gps-monitor.uz": "Reptilicus",
+  "cabinet.kfnm.ru": "Reptilicus",
+  "cabinet.thecybernanny.com": "Reptilicus",
+  "cabinet.vegosm.ru": "Reptilicus",
+  "cabinet.vkur.se": "Reptilicus",
+  "cabinet.vkur1.se": "Reptilicus",
+  "callsmstracker.com": "CallSMSTracker",
+  "cart.mspy.com": "mSpy",
+  "cart.spynger.net": "Spynger",
+  "catwatchful-e03b8-2.firebaseio.com": "CatWatchful",
+  "catwatchful-e03b8.appspot.com": "CatWatchful",
+  "catwatchful-e03b8.firebaseio.com": "CatWatchful",
+  "catwatchful.com": "CatWatchful",
+  "catwatchful.online": "CatWatchful",
+  "catwatchful.pink": "CatWatchful",
+  "cell-phones-tracker.net": "EasyPhoneTrack",
+  "cell-tracker-green.firebaseio.com": "TrackMyPhones",
+  "cell-tracker-updated.firebaseio.com": "TrackMyPhones",
+  "cellmonitoring.co": "PhoneSheriff",
+  "cellphone-remote-tracker.com": "HelloSpy",
+  "cellphoneservices.info": "HighsterMobile",
+  "cellphonespyappon.com": "AppSpy",
+  "cellphonetrackers.org": "Cerberus",
+  "celltracker.io": "MobileTrackerFree",
+  "celltracker.mobi": "EasyPhoneTrack",
+  "celltrackernew.firebaseio.com": "MobileTrackerFree",
+  "celular007.s3.amazonaws.com": "EspiaoAndroid",
+  "cerberusapp.com": "Cerberus",
+  "cerberusbrasil.com": "Cerberus",
+  "cezz.me": "MyCellSpy",
+  "childmonitoringsystem.com": "TheWiSpy",
+  "childsafetytrackerapp.com": "EasyLogger",
+  "chome.zstone.co": "TrackView",
+  "chyldmonitor.com": "OneSpy",
+  "clevguard.com": "ClevGuard",
+  "clevguard.net": "ClevGuard",
+  "client.mobilefonex.com": "FlexiSpy",
+  "client.spyhide.com": "HelloSpy",
+  "client.spyhide.ir": "HelloSpy",
+  "clienti.securspy.com": "SpyApp",
+  "clientreport.info": "NeoSpy",
+  "cloud.onemonitar.com": "OneSpy",
+  "cloud.ttspy.com": "jjspy",
+  "clues.link": "Tracku",
+  "clues4.com": "Tracku",
+  "cluestr.com": "Tracku",
+  "cnapi.trackview.net": "TrackView",
+  "cockpit.chyldmonitor.com": "OneSpy",
+  "cocospy.com": "Cocospy",
+  "cocospy.net": "Cocospy",
+  "community.flexispy.com": "FlexiSpy",
+  "compte.applispy.com": "SpyApp",
+  "control-phone-a05a3.firebaseio.com": "Bulgok",
+  "controllo.spystoreitalia.com": "SpyApp",
+  "copy9.com": "TheTruthSpy",
+  "copy9db.com": "HelloSpy",
+  "corn-cob.com": "AiSpyer",
+  "coupletracker.com": "CouplerTracker",
+  "cp.appmia.com": "AppMia",
+  "cp.mspyonline.com": "mSpy",
+  "cp.onemonitar.com": "OneSpy",
+  "cp.spystealth.com": "SpyStealth",
+  "cp.thewispy.com": "TheWiSpy",
+  "cp.xnspy.com": "XNSpy",
+  "cpcalendars.spymasterpro.com": "SpyMasterPro",
+  "cpcontacts.spymasterpro.com": "SpyMasterPro",
+  "ctrl-msp.app": "mSpy",
+  "d-app-apk.com": "MobileTrackerFree",
+  "d.appjiagu.com": "Cocospy",
+  "d.corn-cob.com": "AiSpyer",
+  "d.d-app-apk.com": "MobileTrackerFree",
+  "d.tispy.net": "KidsShield",
+  "d1.panspy.com": "PanSpy",
+  "d1gslyvqtipqvi.cloudfront.net": "Mrecorder",
+  "d24lo6rmha82nf.cloudfront.net": "Mrecorder",
+  "d2nipadu1fr4ne.cloudfront.net": "Spylix",
+  "d3g4zswpacwtfb.cloudfront.net": "Mrecorder",
+  "data-api.phonedata.me": "Cocospy",
+  "data-api.spyzie.com": "Cocospy",
+  "data-webwatcherdata-alb-1451089636.us-west-2.elb.amazonaws.com": "WebWatcher",
+  "data.api.spyzie.wondershare.cn": "Cocospy",
+  "data.qa.webwatcherdata.com": "WebWatcher",
+  "data.reptilicus.net": "Reptilicus",
+  "data.webwatcherdata.com": "WebWatcher",
+  "data240.mrec24.com": "Mrecorder",
+  "data241.mrec24.com": "Mrecorder",
+  "dc-407883c18502.mspyitaly.com": "mSpyitaly",
+  "ddiutilities.com": "HighsterMobile",
+  "de.mobilespy.at": "MobileSpy",
+  "de.refog.com": "Hoverwatch",
+  "demo.fenced.ai": "Fenced",
+  "demo.snoopza.com": "Snoopza",
+  "demo.traccar.org": "Traccar",
+  "demo.ultimatephonespy.com": "AndroidMonitor",
+  "dev.hoverwatch.com": "Hoverwatch",
+  "dev.safeguarde.com": "HighsterMobile",
+  "dev.snoopza.com": "Snoopza",
+  "dev2.refog.com": "Hoverwatch",
+  "device-ac480.appspot.com": "HighsterMobile",
+  "device-ac480.firebaseio.com": "HighsterMobile",
+  "digitalsecurityworld.com": "HighsterMobile",
+  "disp2.mrec24.com": "Mrecorder",
+  "dispatcher.mrecorder.com": "Mrecorder",
+  "djp.bz": "FlexiSpy",
+  "dmw.bz": "FlexiSpy",
+  "dmw.cc": "FlexiSpy",
+  "downapk.spytoapp.com": "SpyToApp",
+  "download.webwatcherdata.com": "WebWatcher",
+  "downloads.refog.com": "Hoverwatch",
+  "droimon20.ru": "AndroidPolice",
+  "dwn.vys.me": "MobiStealth",
+  "dz7.wethnc067.xyz": "MobileTool",
+  "e-spy.app": "Tracku",
+  "e-spy.org": "Tracku",
+  "e.appjiagu.com": "Cocospy",
+  "e2c64.firebaseio.com": "Reptilicus",
+  "eaglespy.com.br": "eagleSPY",
+  "easemon.com": "iKeyMonitor",
+  "easydoc.info": "MobileTrackerFree",
+  "easyloggerbeta.azurewebsites.net": "EasyLogger",
+  "easyphonetrack.com": "EasyPhoneTrack",
+  "ecom.flexispy.com": "FlexiSpy",
+  "edlnc255s2q.s3.amazonaws.com": "Trackplus",
+  "einformatiks.com": "MobiStealth",
+  "elcore-api.azurewebsites.net": "EasyLogger",
+  "em.awsapi.io": "iKeyMonitor",
+  "emcpanel.com": "iKeyMonitor",
+  "en.ownspy.com": "OwnSpy",
+  "enterprise.cerberusapp.com": "Cerberus",
+  "era3000.com": "OwnSpy",
+  "es.mobilespy.at": "MobileSpy",
+  "es.refog.com": "Hoverwatch",
+  "espiao.meuspy.com": "MeuSpy",
+  "espiaodecelulargratis.com.br": "MeuSpy",
+  "evaspy.com": "EvaSpy",
+  "everspy.xyz": "Everspy",
+  "everspyrat.org": "Everspy",
+  "evt17.com": "HighsterMobile",
+  "exactspy.com": "TheTruthSpy",
+  "eyezyapp.thd.cc": "mSpy",
+  "f.appjiagu.com": "Cocospy",
+  "feishu.msafely.com": "Msafely",
+  "fenced.ai": "Fenced",
+  "find-my-phone-prod.herokuapp.com": "FindMyPhone",
+  "find-myphone.com": "FindMyPhone",
+  "findmykids.org": "FindMyKids",
+  "findmyphone.mangobird.com": "FindMyPhone",
+  "flashkeylogger.com": "FlashKeylogger",
+  "flexispy.com": "FlexiSpy",
+  "flexispy.mobileapps.com.my": "FlexiSpy",
+  "flower.snoopza.com": "Snoopza",
+  "flushdata.1topspy.com": "HelloSpy",
+  "flushdata.copy9db.com": "HelloSpy",
+  "flushdata.hellospy.com": "HelloSpy",
+  "flushdata2.hellospy.com": "HelloSpy",
+  "flushdata3.hellospy.com": "HelloSpy",
+  "flushdata4.hellospy.com": "HelloSpy",
+  "flushdata5.hellospy.com": "HelloSpy",
+  "flushdbd.maxxspy.com": "HelloSpy",
+  "fonemonitor.co": "Cocospy",
+  "fonemonitor.vip": "Cocospy",
+  "fonetracker.com": "TheTruthSpy",
+  "foreverspy.com": "Metasploit",
+  "forum.spytomobile.com": "Trackplus",
+  "foxspy.com.br": "EspiaoAndroid",
+  "fr.mobilespy.at": "MobileSpy",
+  "fr.refog.com": "Hoverwatch",
+  "free-spy.com": "AppSpy",
+  "free.apptracker.net": "AppSpy",
+  "free.spycell.net": "TheTruthSpy",
+  "freeandroidspy.com": "FreeAndroidSpy",
+  "freefonespy.com": "mSpy",
+  "freemobilespy.net": "AppSpy",
+  "freephonespy.net": "AppSpy",
+  "freespyapp.com": "KidsShield",
+  "freespyphone.net": "SpyAdvice",
+  "ftp.info-taxi.info": "Trackplus",
+  "g.appjiagu.com": "Cocospy",
+  "geniesoftsystem.com": "AbsoluTrack",
+  "get.snoopza.com": "Snoopza",
+  "getmspy.net": "mSpy",
+  "getspyapps.com": "HelloSpy",
+  "getspylix.io": "Spylix",
+  "guestspy.com": "TheTruthSpy",
+  "h.appjiagu.com": "Cocospy",
+  "hellospy.com": "HelloSpy",
+  "hespyapp.com": "TheTruthSpy",
+  "hiddensmstracker.com": "CallSMSTracker",
+  "hiddensystemhealth.com": "CallSMSTracker",
+  "highstermobi.com": "Hoverwatch",
+  "highstermobile.co": "HighsterMobile",
+  "highstermobile.com": "HighsterMobile",
+  "hike.in": "Tracku",
+  "hover.watch": "Hoverwatch",
+  "hoverwatch.com": "Hoverwatch",
+  "hu.refog.com": "Hoverwatch",
+  "hw.cab": "Hoverwatch",
+  "hwa.cab": "Hoverwatch",
+  "hwm.cab": "Hoverwatch",
+  "hws.icu": "Hoverwatch",
+  "hww.cab": "Hoverwatch",
+  "hz-service.thd.cc": "mSpy",
+  "hz7.thd.cc": "mSpy",
+  "hzdy.birxpk.com": "MobileTool",
+  "i.cocospy.com": "Cocospy",
+  "i.fonemonitor.co": "Cocospy",
+  "i.hoverwatch.com": "Hoverwatch",
+  "i.minspy.com": "Cocospy",
+  "i.neatspy.com": "Cocospy",
+  "i.safespy.com": "Cocospy",
+  "i.spyic.com": "Cocospy",
+  "i.spyier.com": "Spyier",
+  "i.spyine.com": "Cocospy",
+  "i.spyzie.io": "Cocospy",
+  "i.teensafe.net": "Cocospy",
+  "i1.hoverwatch.com": "Hoverwatch",
+  "i10.clientreport.info": "NeoSpy",
+  "i11.clientreport.info": "NeoSpy",
+  "i12.clientreport.info": "NeoSpy",
+  "i13.clientreport.info": "NeoSpy",
+  "i6.clientreport.info": "NeoSpy",
+  "i7.clientreport.info": "NeoSpy",
+  "i8.clientreport.info": "NeoSpy",
+  "i9.clientreport.info": "NeoSpy",
+  "icloudappe.com": "TheTruthSpy",
+  "idevs.co": "mSpy",
+  "ikeymonitor.com": "iKeyMonitor",
+  "ikeymonitor.fr": "iKeyMonitor",
+  "ikm.awsapi.io": "iKeyMonitor",
+  "ilfmobileapps.com": "HighsterMobile",
+  "im.brunoespiao.com.br": "BrunoEspiao",
+  "im.theonespy.com": "TheOneSpy",
+  "imobispy.com": "SpyMasterPro",
+  "imonitor-da8b2.firebaseio.com": "iMonitorSpy",
+  "imonitorke.com": "iMonitorSpy",
+  "imonitorsoft.cn": "iMonitorSpy",
+  "imonitorsoft.com": "iMonitorSpy",
+  "info-taxi.info": "Trackplus",
+  "innoaspy.com": "TheTruthSpy",
+  "innovaspy.com": "HelloSpy",
+  "inospy.com": "TheTruthSpy",
+  "interguardsoftware.com": "WebWatcher",
+  "inv.logger.mobi": "EasyLogger",
+  "ioi.life": "AiSpyer",
+  "ios-gw.spynger.net": "Spynger",
+  "ispyoo.com": "TheTruthSpy",
+  "ispytic.com": "HelloSpy",
+  "it.mobilespy.at": "MobileSpy",
+  "it.refog.com": "Hoverwatch",
+  "ixhtb.s9gxw8.com": "MobileTool",
+  "izapk.xyz": "Tracku",
+  "izkid.com": "Tracku",
+  "izspy-1313.firebaseio.com": "Tracku",
+  "jailbreak-gateway.thd.cc": "mSpy",
+  "jjspy.com": "jjspy",
+  "jjspy.ml": "jjspy",
+  "juju.co.ke": "juju",
+  "justseries.net": "AppSpy",
+  "key-logger-90fff.firebaseio.com": "TrackMyPhones",
+  "kidlogger.net": "KidsShield",
+  "kidsecured.com": "mSpy",
+  "kidsguard-6c6a9.firebaseio.com": "ClevGuard",
+  "kidsshield.net": "KidsShield",
+  "klg.a-spy.com": "AndroidSpy",
+  "kokum.ru": "Trackplus",
+  "kuuvv.com": "Cocospy",
+  "kvshdi.birxpk.com": "MobileTool",
+  "kypler.com": "mSpy",
+  "l.servidor.in": "MeuSpy",
+  "labrador.ua": "Reptilicus",
+  "laucass.forumactif.org": "Spyone",
+  "lb.theonespy.com": "TheOneSpy",
+  "letmespy.com": "LetMeSpy",
+  "lifecircle-223805.firebaseio.com": "TrackView",
+  "lifecircle.app": "TrackView",
+  "locatorprivacy.com": "OneLocator",
+  "logger.mobi": "EasyLogger",
+  "login.evaspy.com": "EvaSpy",
+  "login.quanly24h.net": "KidsShield",
+  "login.spylogs.com": "SpyEra",
+  "login.webwatcher.com": "WebWatcher",
+  "loverman.net": "MobileTrackerFree",
+  "m-media.thd.cc": "mSpy",
+  "m-services.app": "mSpy",
+  "m.a-spy.com": "AndroidSpy",
+  "m.asgardtech.ru": "GPSTrackerLoki",
+  "m.lifecircle.app": "TrackView",
+  "m.surepointspy.com": "HighsterMobile",
+  "maglook.eu": "MagMonitor",
+  "maxxspy.com": "HelloSpy",
+  "mbill.app": "mSpy",
+  "mcloud-api.thd.cc": "mSpy",
+  "mcontrolapp.com": "mSpy",
+  "media-sync-a.copy9.com": "TheTruthSpy",
+  "media-sync-a.exactspy.com": "TheTruthSpy",
+  "media-sync-a.fonetracker.com": "TheTruthSpy",
+  "media-sync-a.ispyoo.com": "TheTruthSpy",
+  "media-sync-a.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a100.fonetracker.com": "TheTruthSpy",
+  "media-sync-a100.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a600.fonetracker.com": "TheTruthSpy",
+  "media-sync-a621.fonetracker.com": "TheTruthSpy",
+  "media-sync-a696.fonetracker.com": "TheTruthSpy",
+  "media-sync-a710.fonetracker.com": "TheTruthSpy",
+  "media-sync-a740.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a743.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a746.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a747.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a748.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a749.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a780.fonetracker.com": "TheTruthSpy",
+  "media-sync-a785.fonetracker.com": "TheTruthSpy",
+  "media-sync-a7xx.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a810.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a820.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a825.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a830.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a835.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a895.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a8xx.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a910.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a915.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a920.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a925.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a930.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a935.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a940.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a941.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a942.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a943.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a944.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a945.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a946.thetruthspy.com": "TheTruthSpy",
+  "media-sync-a947.thetruthspy.com": "TheTruthSpy",
+  "media-sync.systemserviceprovider.com": "TheTruthSpy",
+  "media.thetruthspy.com": "TheTruthSpy",
+  "mespiao.com.br": "SpyApp",
+  "message-tracker-98822.firebaseio.com": "TrackMyPhones",
+  "messages01.smstracker.com": "CallSMSTracker",
+  "messages02.smstracker.com": "CallSMSTracker",
+  "meuspy.com": "MeuSpy",
+  "mflx.biz": "FlexiSpy",
+  "mg-spyzie.oss-us-west-1.aliyuncs.com": "Cocospy",
+  "mi.thd.cc": "mSpy",
+  "microtracker-1ca43.firebaseio.com": "TheTruthSpy",
+  "minspy.com": "Cocospy",
+  "mintrack.vip": "Cocospy",
+  "mkid.app": "mSpy",
+  "mkidctrl.app": "mSpy",
+  "mkidsecure.com": "mSpy",
+  "mlite-app.livekit.cloud": "mSpy",
+  "mlite-app.thd.cc": "mSpy",
+  "mlite-socket.thd.cc": "mSpy",
+  "mliteapp.alter757.info": "mSpy",
+  "mliteapp.com": "mSpy",
+  "mob-app-gw.spynger.net": "Spynger",
+  "mob.eurotrans.kz": "Reptilicus",
+  "mobeespy.com": "HelloSpy",
+  "mobellspy.com": "HelloSpy",
+  "mobi22.com": "Mrecorder",
+  "mobidad.app": "TheTruthSpy",
+  "mobiispy.com": "HelloSpy",
+  "mobil-kem.com": "EasyPhoneTrack",
+  "mobile-gw.thd.cc": "mSpy",
+  "mobile-remote-tracker.com": "HelloSpy",
+  "mobile-spy.co.za": "Intertel",
+  "mobile-tracker-data.com": "MobileTrackerFree",
+  "mobile-tracker-family.com": "MobileTrackerFree",
+  "mobile-tracker-free.be": "MobileTrackerFree",
+  "mobile-tracker-free.biz": "MobileTrackerFree",
+  "mobile-tracker-free.co": "MobileTrackerFree",
+  "mobile-tracker-free.com": "MobileTrackerFree",
+  "mobile-tracker-free.de": "MobileTrackerFree",
+  "mobile-tracker-free.es": "MobileTrackerFree",
+  "mobile-tracker-free.eu": "MobileTrackerFree",
+  "mobile-tracker-free.fr": "MobileTrackerFree",
+  "mobile-tracker-free.info": "MobileTrackerFree",
+  "mobile-tracker-free.ir": "MobileTrackerFree",
+  "mobile-tracker-free.it": "MobileTrackerFree",
+  "mobile-tracker-free.me": "MobileTrackerFree",
+  "mobile-tracker-free.mobi": "MobileTrackerFree",
+  "mobile-tracker-free.name": "MobileTrackerFree",
+  "mobile-tracker-free.net": "MobileTrackerFree",
+  "mobile-tracker-free.org": "MobileTrackerFree",
+  "mobile-tracker.mobi": "MobileTrackerFree",
+  "mobileapps.com.my": "FlexiSpy",
+  "mobilebackup.biz": "NexSpy",
+  "mobilefonex.com": "FlexiSpy",
+  "mobileinnova.net": "OwnSpy",
+  "mobilenannylogs.com": "PhoneSheriff",
+  "mobilerecorder-1277.firebaseio.com": "Mrecorder",
+  "mobilerecorder24.com": "Mrecorder",
+  "mobilespy.at": "MobileSpy",
+  "mobilespy.io": "Fenced",
+  "mobilespyblog.com": "HelloSpy",
+  "mobilespyfree.net": "AppSpy",
+  "mobilespyonline.com": "TheTruthSpy",
+  "mobiletool.ru": "MobileTool",
+  "mobispy.net": "MobiSpy",
+  "mobistealth.com": "MobiStealth",
+  "mobitrackapps.com": "MobileTrackerFree",
+  "mocospy.com": "MocoSpy",
+  "monitor-android.android-monitor.ru": "AndroidPolice",
+  "monitor-ultra.com": "MonitorUltra",
+  "monitorecell.com.br": "MeuSpy",
+  "monitorminor.com.tr": "KidsShield",
+  "mpotect.app": "mSpy",
+  "mrec24.com": "Mrecorder",
+  "mrecorder.com": "Mrecorder",
+  "mrswd.wo87sf.com": "MobileTool",
+  "msafe.xyz": "Tracku",
+  "msafely-nuxt-web.pages.dev": "Msafely",
+  "msafely.com": "Msafely",
+  "msafety.app": "mSpy",
+  "msecureapp.com": "mSpy",
+  "msp-control.app": "mSpy",
+  "mspkid.app": "mSpy",
+  "mspy.alter757.info": "mSpy",
+  "mspy.co.il": "mSpy",
+  "mspy.co.uk": "mSpy",
+  "mspy.com": "mSpy",
+  "mspy.com.ar": "mSpy",
+  "mspy.com.br": "mSpy",
+  "mspy.com.cn": "mSpy",
+  "mspy.com.es": "mSpy",
+  "mspy.fr": "mSpy",
+  "mspy.in": "mSpy",
+  "mspy.it": "mSpy",
+  "mspy.jp": "mSpy",
+  "mspy.net": "mSpy",
+  "mspy.nl": "mSpy",
+  "mspy.support": "mSpy",
+  "mspyitaly.com": "mSpyitaly",
+  "mspylite.com": "mSpy",
+  "mspymax.com": "HelloSpy",
+  "mspyonline.com": "mSpy",
+  "mspyplus.com": "mSpy",
+  "mspytrackercom.alter757.info": "mSpy",
+  "mtechn.zendesk.com": "mSpy",
+  "mtf.re": "MobileTrackerFree",
+  "mtoolapp.biz": "MobileTool",
+  "mtoolapp.net": "MobileTool",
+  "mtracker.fortess.net": "WiseMo",
+  "mxspy.com": "TheTruthSpy",
+  "my-spy-a9c92.firebaseio.com": "MySpyApps",
+  "my.a-spy.com": "AndroidSpy",
+  "my.aispyer.com": "AiSpyer",
+  "my.androidmonitor.com": "AndroidMonitor",
+  "my.copy9.com": "TheTruthSpy",
+  "my.hws.icu": "Hoverwatch",
+  "my.ispyoo.com": "TheTruthSpy",
+  "my.jjspy.com": "jjspy",
+  "my.kidsecured.com": "mSpy",
+  "my.mobiletool.ru": "MobileTool",
+  "my.mobispy.net": "MobiSpy",
+  "my.mrec24.com": "Mrecorder",
+  "my.msafely.com": "Msafely",
+  "my.mspyonline.com": "mSpy",
+  "my.mtoolapp.net": "MobileTool",
+  "my.nexspy.com": "NexSpy",
+  "my.phonsee.com": "mSpy",
+  "my.securechildren.online": "mSpy",
+  "my.snoopza.com": "Snoopza",
+  "my.spylix.com": "Spylix",
+  "my.spynger.net": "Spynger",
+  "my.spyphone.cc": "Msafely",
+  "my.spyx.com": "Msafely",
+  "my.spyzie.com": "Cocospy",
+  "my.thespyapp.com": "TheTruthSpy",
+  "my.thetruthspy.com": "TheTruthSpy",
+  "my2.snoopza.com": "Snoopza",
+  "myappmobile-537f7.firebaseio.com": "MobileTrackerFree",
+  "mycellspy.com": "MyCellSpy",
+  "mycloud.wisemo.com": "WiseMo",
+  "mycloud1.wisemo.com": "WiseMo",
+  "mydwnd.com": "XNSpy",
+  "myfonemate.com": "mSpy",
+  "myspyapps.com": "MySpyApps",
+  "mzanzispy.co.za": "MzanziSpy",
+  "mzpgfh.uhabq9.com": "MobileTool",
+  "n.servidor.in": "MeuSpy",
+  "n.umobix.com": "uMobix",
+  "n6sm2m.celltracker.io": "MobileTrackerFree",
+  "neatspy.com": "Cocospy",
+  "neatspy.vip": "Cocospy",
+  "nemospy.com": "NemoSpy",
+  "neospy.net": "NeoSpy",
+  "neospy.pro": "NeoSpy",
+  "neospy.tech": "NeoSpy",
+  "netspy-7b8ec.firebaseio.com": "NetSpy",
+  "netspy.net": "NetSpy",
+  "new.androidlost.com": "AndroidLost",
+  "newdemo.snoopza.com": "Snoopza",
+  "nexspy.com": "NexSpy",
+  "ngc77.com": "HighsterMobile",
+  "nl.refog.com": "Hoverwatch",
+  "node-api.theonespy.com": "TheOneSpy",
+  "node1.theonespy.com": "TheOneSpy",
+  "node2.theonespy.com": "TheOneSpy",
+  "node3.theonespy.com": "TheOneSpy",
+  "node4.theonespy.com": "TheOneSpy",
+  "node5.theonespy.com": "TheOneSpy",
+  "nodejs.spyhuman.com": "SpyHuman",
+  "noujx.s9gxw8.com": "MobileTool",
+  "observer.back4app.io": "Observer",
+  "office.hw.cab": "Hoverwatch",
+  "ogymoggy.firebaseio.com": "TheOneSpy",
+  "ogymogy.com": "TheOneSpy",
+  "olurdaolurdediler.shop": "MobileTrackerFree",
+  "onelocator.com": "OneLocator",
+  "onemonitar.com": "OneSpy",
+  "onespy-in-196211.firebaseio.com": "OneSpy",
+  "onespy.com": "OneSpy",
+  "onetouchsecurities.com": "AbsoluTrack",
+  "onlinecontrol.app": "mSpy",
+  "onlinefundb.com": "TrackingSmartphone",
+  "onlinesecure.app": "mSpy",
+  "opispy.net": "HelloSpy",
+  "ownspy.com": "OwnSpy",
+  "ownspy.es": "OwnSpy",
+  "oxy.nexspy.com": "NexSpy",
+  "package.mrec24.com": "Mrecorder",
+  "package2.mrec24.com": "Mrecorder",
+  "panel.clevguard.com": "ClevGuard",
+  "panel.spy24.net": "Spy24",
+  "panel.webdetetive.com.br": "OwnSpy",
+  "panel24.org": "Spy24",
+  "panspy-1.oss-us-west-1.aliyuncs.com": "PanSpy",
+  "panspy.com": "PanSpy",
+  "panspy.me": "PanSpy",
+  "parent-msp.app": "mSpy",
+  "partner.securspy.com": "SpyApp",
+  "pc.backupsoft.eu": "KidsShield",
+  "pc.brunoespiao.com.br": "BrunoEspiao",
+  "pc.foxspy.com.br": "EspiaoAndroid",
+  "pc.freespyapp.com": "KidsShield",
+  "pc.myswiftmobilespy.co.za": "SwiftMobileSpy",
+  "pc.selfspy.com": "KidsShield",
+  "pc.spykontrol.com": "SpyKontrol",
+  "pc.spyone.pl": "Spyone",
+  "pc.viptelefonprogrami.com": "KidsShield",
+  "pc1.brunoespiao.com.br": "BrunoEspiao",
+  "pctattletale.com": "pcTattletale",
+  "pctattletalev2.s3.amazonaws.com": "pcTattletale",
+  "pgv4.com": "SpyApp",
+  "phone-backup-service.firebaseio.com": "jjspy",
+  "phone-spy.com": "PhoneSpy",
+  "phonecontrolapp-e2c64.firebaseio.com": "Reptilicus",
+  "phonedata.me": "Cocospy",
+  "phonemonitor.com": "PhoneMonitor",
+  "phoneparental.com": "TheTruthSpy",
+  "phonesheriff.com": "PhoneSheriff",
+  "phonespector-b2f13.firebaseio.com": "HighsterMobile",
+  "phonespector.com": "HighsterMobile",
+  "phonespying.com": "TheTruthSpy",
+  "phonetrack.com": "EasyPhoneTrack",
+  "phonetracker.com": "SpyphoneMobileTracker",
+  "phonetracker95gpsonly.firebaseio.com": "SpyphoneMobileTracker",
+  "phonetracking-dd226.firebaseio.com": "SpyAdvice",
+  "phonetracking.net": "TheTruthSpy",
+  "phonsee.com": "mSpy",
+  "pi.info-taxi.info": "Trackplus",
+  "pin.pgv4.com": "SpyApp",
+  "pin.spyapp.ro": "SpyApp",
+  "pipe.thd.cc": "mSpy",
+  "play-store-3bb64.firebaseio.com": "MeuSpy",
+  "pma-234fsfsddfsdfds09.onemonitar.com": "OneSpy",
+  "portal.android007.com": "Android007",
+  "portal.flexispy.com": "FlexiSpy",
+  "portal.mobilebackup.biz": "NexSpy",
+  "portal.spytek.co.za": "SpyTek",
+  "portal.topzaloha.cz": "NexSpy",
+  "pro.logger.mobi": "EasyLogger",
+  "prog-money.android-monitor.ru": "AndroidPolice",
+  "prog-money.com": "AndroidPolice",
+  "project-323448153542050953.firebaseio.com": "mSpy",
+  "project-7991479181228723357.firebaseio.com": "Mrecorder",
+  "prontodigital.com.br": "eagleSPY",
+  "prospybubble.com": "Hoverwatch",
+  "protocol-a.copy9.com": "TheTruthSpy",
+  "protocol-a.exactspy.com": "TheTruthSpy",
+  "protocol-a.fonetracker.com": "TheTruthSpy",
+  "protocol-a.guestspy.com": "TheTruthSpy",
+  "protocol-a.ispyoo.com": "TheTruthSpy",
+  "protocol-a.mxspy.com": "TheTruthSpy",
+  "protocol-a.thetruthspy.com": "TheTruthSpy",
+  "protocol-a100.fonetracker.com": "TheTruthSpy",
+  "protocol-a100.phoneparental.com": "TheTruthSpy",
+  "protocol-a100.thetruthspy.com": "TheTruthSpy",
+  "protocol-a5.guestspy.com": "TheTruthSpy",
+  "protocol-a58.guestspy.com": "TheTruthSpy",
+  "protocol-a59.guestspy.com": "TheTruthSpy",
+  "protocol-a6.thetruthspy.com": "TheTruthSpy",
+  "protocol-a60.guestspy.com": "TheTruthSpy",
+  "protocol-a600.fonetracker.com": "TheTruthSpy",
+  "protocol-a610.copy9.com": "TheTruthSpy",
+  "protocol-a610.thetruthspy.com": "TheTruthSpy",
+  "protocol-a611.copy9.com": "TheTruthSpy",
+  "protocol-a611.thetruthspy.com": "TheTruthSpy",
+  "protocol-a612.copy9.com": "TheTruthSpy",
+  "protocol-a614.copy9.com": "TheTruthSpy",
+  "protocol-a615.copy9.com": "TheTruthSpy",
+  "protocol-a616.copy9.com": "TheTruthSpy",
+  "protocol-a617.copy9.com": "TheTruthSpy",
+  "protocol-a618.copy9.com": "TheTruthSpy",
+  "protocol-a620.copy9.com": "TheTruthSpy",
+  "protocol-a621.copy9.com": "TheTruthSpy",
+  "protocol-a65.guestspy.com": "TheTruthSpy",
+  "protocol-a69.copy9.com": "TheTruthSpy",
+  "protocol-a696.copy9.com": "TheTruthSpy",
+  "protocol-a70.guestspy.com": "TheTruthSpy",
+  "protocol-a710.copy9.com": "TheTruthSpy",
+  "protocol-a712.fonetracker.com": "TheTruthSpy",
+  "protocol-a72.thetruthspy.com": "TheTruthSpy",
+  "protocol-a720.thetruthspy.com": "TheTruthSpy",
+  "protocol-a721.thetruthspy.com": "TheTruthSpy",
+  "protocol-a722.thetruthspy.com": "TheTruthSpy",
+  "protocol-a723.thetruthspy.com": "TheTruthSpy",
+  "protocol-a724.thetruthspy.com": "TheTruthSpy",
+  "protocol-a725.thetruthspy.com": "TheTruthSpy",
+  "protocol-a726.thetruthspy.com": "TheTruthSpy",
+  "protocol-a727.thetruthspy.com": "TheTruthSpy",
+  "protocol-a728.thetruthspy.com": "TheTruthSpy",
+  "protocol-a729.thetruthspy.com": "TheTruthSpy",
+  "protocol-a730.thetruthspy.com": "TheTruthSpy",
+  "protocol-a731.thetruthspy.com": "TheTruthSpy",
+  "protocol-a732.thetruthspy.com": "TheTruthSpy",
+  "protocol-a733.thetruthspy.com": "TheTruthSpy",
+  "protocol-a734.thetruthspy.com": "TheTruthSpy",
+  "protocol-a735.thetruthspy.com": "TheTruthSpy",
+  "protocol-a736.thetruthspy.com": "TheTruthSpy",
+  "protocol-a737.thetruthspy.com": "TheTruthSpy",
+  "protocol-a738.thetruthspy.com": "TheTruthSpy",
+  "protocol-a739.thetruthspy.com": "TheTruthSpy",
+  "protocol-a740.thetruthspy.com": "TheTruthSpy",
+  "protocol-a741.thetruthspy.com": "TheTruthSpy",
+  "protocol-a742.thetruthspy.com": "TheTruthSpy",
+  "protocol-a743.thetruthspy.com": "TheTruthSpy",
+  "protocol-a744.thetruthspy.com": "TheTruthSpy",
+  "protocol-a745.mxspy.com": "TheTruthSpy",
+  "protocol-a745.thetruthspy.com": "TheTruthSpy",
+  "protocol-a746.thetruthspy.com": "TheTruthSpy",
+  "protocol-a747.thetruthspy.com": "TheTruthSpy",
+  "protocol-a748.thetruthspy.com": "TheTruthSpy",
+  "protocol-a749.thetruthspy.com": "TheTruthSpy",
+  "protocol-a780.copy9.com": "TheTruthSpy",
+  "protocol-a780.fonetracker.com": "TheTruthSpy",
+  "protocol-a780.ispyoo.com": "TheTruthSpy",
+  "protocol-a780.mxspy.com": "TheTruthSpy",
+  "protocol-a785.copy9.com": "TheTruthSpy",
+  "protocol-a785.fonetracker.com": "TheTruthSpy",
+  "protocol-a810.ispyoo.com": "TheTruthSpy",
+  "protocol-a810.mxspy.com": "TheTruthSpy",
+  "protocol-a810.thetruthspy.com": "TheTruthSpy",
+  "protocol-a811.ispyoo.com": "TheTruthSpy",
+  "protocol-a811.mxspy.com": "TheTruthSpy",
+  "protocol-a880.ispyoo.com": "TheTruthSpy",
+  "protocol-a89.ispyoo.com": "TheTruthSpy",
+  "protocol-a89.mxspy.com": "TheTruthSpy",
+  "protocol-a910.thetruthspy.com": "TheTruthSpy",
+  "protocol-a915.thetruthspy.com": "TheTruthSpy",
+  "protocol-a920.thetruthspy.com": "TheTruthSpy",
+  "protocol-a925.thetruthspy.com": "TheTruthSpy",
+  "protocol-a930.thetruthspy.com": "TheTruthSpy",
+  "protocol-a935.thetruthspy.com": "TheTruthSpy",
+  "protocol-a940.thetruthspy.com": "TheTruthSpy",
+  "protocol-a941.thetruthspy.com": "TheTruthSpy",
+  "protocol-a942.thetruthspy.com": "TheTruthSpy",
+  "protocol-a943.thetruthspy.com": "TheTruthSpy",
+  "protocol-a944.thetruthspy.com": "TheTruthSpy",
+  "protocol-a945.thetruthspy.com": "TheTruthSpy",
+  "protocol-a946.thetruthspy.com": "TheTruthSpy",
+  "protocol-a947.thetruthspy.com": "TheTruthSpy",
+  "protocol-monitor.thetruthspy.com": "TheTruthSpy",
+  "protocol-viewer-a.copy9.com": "TheTruthSpy",
+  "protocol.copy9.com": "TheTruthSpy",
+  "protocol.guestspy.com": "TheTruthSpy",
+  "protocol.inospy.com": "TheTruthSpy",
+  "protocol.ispyoo.com": "TheTruthSpy",
+  "protocol.mxspy.com": "TheTruthSpy",
+  "protocol.systemserviceprovider.com": "TheTruthSpy",
+  "protocol.thetruthspy.com": "TheTruthSpy",
+  "proxy.reptilicus.net": "Reptilicus",
+  "ps97mailer.logger.mobi": "EasyLogger",
+  "pt.mobilespy.at": "MobileSpy",
+  "pulsesolutions-net-easy-logger.firebaseio.com": "EasyLogger",
+  "push.mobilefonex.com": "FlexiSpy",
+  "q12z.net": "mSpy",
+  "q95294fs.beget.tech": "Bulgok",
+  "quanly24h.net": "KidsShield",
+  "r.findmykids.org": "FindMyKids",
+  "rastreadordenamorado.com.br": "RastreadorDeNamorado",
+  "rc-api.lifecircle.app": "TrackView",
+  "rcomlogin.com": "WebWatcher",
+  "realtime-spy-mobile.com": "RealtimeSpy",
+  "rec.hw.cab": "Hoverwatch",
+  "recomspy.com": "RecomSpy",
+  "refog.com": "Hoverwatch",
+  "refog.de": "Hoverwatch",
+  "refog.net": "Hoverwatch",
+  "refog.org": "Hoverwatch",
+  "registrations.smstracker.com": "CallSMSTracker",
+  "relay1.trackview.net": "TrackView",
+  "remotecommands.com": "LetMeSpy",
+  "remotesecurity-629f2.firebaseio.com": "AbsoluTrack",
+  "remotesecurityots.firebaseio.com": "AbsoluTrack",
+  "remoto.foxspy.com.br": "EspiaoAndroid",
+  "repo.mspyonline.com": "mSpy",
+  "reptilicus.net": "Reptilicus",
+  "retinax.com": "PhoneSheriff",
+  "riospy.net": "RioSPY",
+  "ro.mobilespy.at": "MobileSpy",
+  "ro.pgv4.com": "SpyApp",
+  "ro.refog.com": "Hoverwatch",
+  "roaccount.pgv4.com": "SpyApp",
+  "rockalab.com": "mSpy",
+  "rp.apollospy.com": "Reptilicus",
+  "rp.dedrone.com.ua": "Reptilicus",
+  "rp.labrador.ua": "Reptilicus",
+  "rp.liquidblue.com.ua": "Reptilicus",
+  "rrspy.com": "jjspy",
+  "rtc.ttspy.com": "jjspy",
+  "ru.neospy.net": "NeoSpy",
+  "runaki-support.appspot.com": "ShadowSpy",
+  "s.appjiagu.com": "Cocospy",
+  "s.servidor.in": "MeuSpy",
+  "s1.panspy.com": "PanSpy",
+  "s1.spylive360.com": "SpyLive360",
+  "s2.spylive360.com": "SpyLive360",
+  "s3.spylive360.com": "SpyLive360",
+  "s3.thd.cc": "mSpy",
+  "s9gxw8.com": "MobileTool",
+  "safe-root.com": "mSpy",
+  "safeguarde.com": "HighsterMobile",
+  "saferspy.com": "OwnSpy",
+  "safespy.com": "Cocospy",
+  "safespy.vip": "Cocospy",
+  "sandbox97.childsafetytrackerapp.com": "EasyLogger",
+  "sandbox97.logger.mobi": "EasyLogger",
+  "sandbox97.seniorsafetyapp.com": "EasyLogger",
+  "sap4mobile-89685.firebaseio.com": "Trackplus",
+  "sap4mobile.com": "Trackplus",
+  "sapient-flight-837.firebaseio.com": "MobileTrackerFree",
+  "screentimelabs.appspot.com": "WebWatcher",
+  "screentimelabs.com": "WebWatcher",
+  "secondclone-2d312.firebaseio.com": "TheTruthSpy",
+  "secondclone.com": "TheTruthSpy",
+  "secure-msp.app": "mSpy",
+  "securebackuponline.net": "SpyHuman",
+  "securechildren.online": "mSpy",
+  "securspy.com": "SpyApp",
+  "selfspy.com": "KidsShield",
+  "send.onemonitar.com": "OneSpy",
+  "send.onespy.com": "OneSpy",
+  "senior-safety-189010.firebaseio.com": "EasyLogger",
+  "seniorsafetyapp.com": "EasyLogger",
+  "senseye.spymasterpro.com": "SpyMasterPro",
+  "sentry-01.thd.cc": "mSpy",
+  "sentry-02.thd.cc": "mSpy",
+  "sentry-03.thd.cc": "mSpy",
+  "sentry-04.thd.cc": "mSpy",
+  "sentry-05.thd.cc": "mSpy",
+  "sentry-06.thd.cc": "mSpy",
+  "sentry-07.thd.cc": "mSpy",
+  "sentry-product-new.bbrp.co": "mSpy",
+  "sentrypc.com": "SentryPC",
+  "sentrypc.net": "SentryPC",
+  "server.androidmonitor.com": "AndroidMonitor",
+  "server.freeandroidspy.com": "FreeAndroidSpy",
+  "server.pgv4.com": "SpyApp",
+  "service.n.weiguanai.cn": "jjspy",
+  "service.weiguanai.cn": "jjspy",
+  "services.spyhuman.com": "SpyHuman",
+  "services.spytoapp.com": "SpyToApp",
+  "servicesloggermobi.azurewebsites.net": "EasyLogger",
+  "servidor.in": "MeuSpy",
+  "setup.nemospy.com": "NemoSpy",
+  "setupmail-a.icloudappe.com": "TheTruthSpy",
+  "setupmail-a720.icloudappe.com": "TheTruthSpy",
+  "setupmail-a722.icloudappe.com": "TheTruthSpy",
+  "setupmail-a724.icloudappe.com": "TheTruthSpy",
+  "setupmail-a725.icloudappe.com": "TheTruthSpy",
+  "setupmail-a726.icloudappe.com": "TheTruthSpy",
+  "setupmail-a727.icloudappe.com": "TheTruthSpy",
+  "setupmail-a729.icloudappe.com": "TheTruthSpy",
+  "setupmail-a732.icloudappe.com": "TheTruthSpy",
+  "setupmail-a733.icloudappe.com": "TheTruthSpy",
+  "setupmail-a734.icloudappe.com": "TheTruthSpy",
+  "setupmail-a735.icloudappe.com": "TheTruthSpy",
+  "setupmail-a737.icloudappe.com": "TheTruthSpy",
+  "setupmail-a738.icloudappe.com": "TheTruthSpy",
+  "setupmail-a740.icloudappe.com": "TheTruthSpy",
+  "setupmail-a741.icloudappe.com": "TheTruthSpy",
+  "setupmail-a742.icloudappe.com": "TheTruthSpy",
+  "setupmail-a743.icloudappe.com": "TheTruthSpy",
+  "setupmail-a744.icloudappe.com": "TheTruthSpy",
+  "setupmail-a745.icloudappe.com": "TheTruthSpy",
+  "setupmail-a746.icloudappe.com": "TheTruthSpy",
+  "setupmail-a747.icloudappe.com": "TheTruthSpy",
+  "setupmail-a748.icloudappe.com": "TheTruthSpy",
+  "setupmail-a910.icloudappe.com": "TheTruthSpy",
+  "setupmail-a915.icloudappe.com": "TheTruthSpy",
+  "setupmail-a920.icloudappe.com": "TheTruthSpy",
+  "setupmail.icloudappe.com": "TheTruthSpy",
+  "shadow-logs.com": "ShadowSpy",
+  "shadow-spy.com": "ShadowSpy",
+  "shadowappbundle-default-rtdb.firebaseio.com": "ShadowSpy",
+  "shadowlogspanel.firebaseio.com": "ShadowSpy",
+  "shadyspy.com": "ShadySpy",
+  "sl360-7ba65.firebaseio.com": "SpyLive360",
+  "smartback-12d60.appspot.com": "Trackplus",
+  "smartback-12d60.firebaseio.com": "Trackplus",
+  "smartguardapp.com": "AbsoluTrack",
+  "smsandcalltracker.firebaseio.com": "TrackMyPhones",
+  "smstracker.com": "CallSMSTracker",
+  "smstrackerweb.com": "CallSMSTracker",
+  "snoopza.com": "Snoopza",
+  "snoopza.zendesk.com": "Snoopza",
+  "sp.kuuvv.com": "Cocospy",
+  "sp18022019.firebaseio.com": "SpyHuman",
+  "spappmonitoring.com": "EasyPhoneTrack",
+  "spc-runtimes.s3.amazonaws.com": "SentryPC",
+  "spy-datacenter.com": "EasyPhoneTrack",
+  "spy-phone-app.com": "SpyphoneMobileTracker",
+  "spy24.app": "Spy24",
+  "spy24.net": "Spy24",
+  "spy2mobile-bb441.firebaseio.com": "Trackplus",
+  "spy2mobile.com": "Trackplus",
+  "spyacellphone.com": "HelloSpy",
+  "spyadvice.com": "SpyAdvice",
+  "spyapp-8916f.firebaseio.com": "BlurSpy",
+  "spyapp.at": "SpyApp",
+  "spyapp.ch": "SpyApp",
+  "spyapp.es": "SpyApp",
+  "spyapp.fr": "SpyApp",
+  "spyapp.ro": "SpyApp",
+  "spyapp.top": "Xnore",
+  "spyapp.uk": "SpyApp",
+  "spyapps.net": "TheTruthSpy",
+  "spyaudiorecorder.firebaseio.com": "TrackMyPhones",
+  "spybrother.com": "SpyApp",
+  "spybunker.com": "Android007",
+  "spycell.net": "TheTruthSpy",
+  "spyera.com": "SpyEra",
+  "spyera.postaffiliatepro.com": "SpyEra",
+  "spyfer.info": "uMobix",
+  "spyfly.co.za": "SpyFly",
+  "spyfone.com": "SpyphoneMobileTracker",
+  "spyhide.com": "HelloSpy",
+  "spyhide.ir": "HelloSpy",
+  "spyhuman-97943.firebaseio.com": "SpyHuman",
+  "spyhuman.com": "SpyHuman",
+  "spyic.biz": "Cocospy",
+  "spyic.com": "Cocospy",
+  "spyier.biz": "Cocospy",
+  "spyier.com": "Spyier",
+  "spyine.biz": "Cocospy",
+  "spyine.com": "Cocospy",
+  "spyios8x.com": "HelloSpy",
+  "spykontrol.com": "SpyKontrol",
+  "spylive360.com": "SpyLive360",
+  "spylix.com": "Spylix",
+  "spylogs.com": "SpyEra",
+  "spymaster-e535b.firebaseio.com": "SpyMasterPro",
+  "spymasterpro.com": "SpyMasterPro",
+  "spynger.com": "Spynger",
+  "spynger.net": "Spynger",
+  "spynote.us": "SpyNote",
+  "spyone.pl": "Spyone",
+  "spyphone.cc": "Msafely",
+  "spyphone.com": "SpyphoneMobileTracker",
+  "spyphonereview.com": "FlexiSpy",
+  "spyren.com": "AppSpy",
+  "spyrix.com": "EvaSpy",
+  "spysetup.com": "FreeAndroidSpy",
+  "spystealth.com": "SpyStealth",
+  "spyt.co": "KidsShield",
+  "spytec.com": "SpyTec",
+  "spytecgl300.com": "SpyTec",
+  "spytecgps.io": "SpyTec",
+  "spytech-web.com": "RealtimeSpy",
+  "spytek.co.za": "SpyTek",
+  "spytekonline.co.za": "SpyTek",
+  "spytoapp.com": "SpyToApp",
+  "spytomobile.com": "Trackplus",
+  "spytrac-app1.s3.amazonaws.com": "KidsShield",
+  "spytrac.com": "KidsShield",
+  "spyx.com": "Msafely",
+  "spyzee.com": "TheTruthSpy",
+  "spyzie-a.firebaseio.com": "Cocospy",
+  "spyzie.com": "Cocospy",
+  "spyzie.io": "Cocospy",
+  "spyzie.online": "Cocospy",
+  "sse.chyldmonitor.com": "OneSpy",
+  "stage.spystealth.com": "SpyStealth",
+  "staging-all-tracker.appspot.com": "AllTracker",
+  "staging.smstracker.com": "CallSMSTracker",
+  "stalkerware.app": "Stalkerware",
+  "strapi.msafely.com": "Msafely",
+  "strapi.spyphone.cc": "Msafely",
+  "strapi.spyx.com": "Msafely",
+  "studio11-7e288.firebaseio.com": "EasyPhoneTrack",
+  "su.onemonitar.com": "OneSpy",
+  "superuser.onemonitar.com": "OneSpy",
+  "support.flexispy.com": "FlexiSpy",
+  "support.loverman.net": "MobileTrackerFree",
+  "support.mobile-tracker-free.com": "MobileTrackerFree",
+  "support.mtoolapp.biz": "MobileTool",
+  "support.phoneparental.com": "TheTruthSpy",
+  "support.spyera.com": "SpyEra",
+  "surepointspy.com": "HighsterMobile",
+  "surveillance-enfants.com": "uMobix",
+  "surveilstar.com": "PanSpy",
+  "svlogin.asia": "FlexiSpy",
+  "swiftmobilespy.co.za": "SwiftMobileSpy",
+  "sync-a.copy9.com": "TheTruthSpy",
+  "sync-a.exactspy.com": "TheTruthSpy",
+  "sync-a.fonetracker.com": "TheTruthSpy",
+  "sync-a.ispyoo.com": "TheTruthSpy",
+  "sync-a.mxspy.com": "TheTruthSpy",
+  "sync-a.thetruthspy.com": "TheTruthSpy",
+  "sync-a100.fonetracker.com": "TheTruthSpy",
+  "sync-a600.fonetracker.com": "TheTruthSpy",
+  "sync-a712.fonetracker.com": "TheTruthSpy",
+  "sync-a780.mxspy.com": "TheTruthSpy",
+  "sync-a7xx.thetruthspy.com": "TheTruthSpy",
+  "sync-a8xx.thetruthspy.com": "TheTruthSpy",
+  "sync-a925.thetruthspy.com": "TheTruthSpy",
+  "sync-a930.thetruthspy.com": "TheTruthSpy",
+  "sync-a935.thetruthspy.com": "TheTruthSpy",
+  "sync-a940.thetruthspy.com": "TheTruthSpy",
+  "sync-a941.thetruthspy.com": "TheTruthSpy",
+  "sync-a942.thetruthspy.com": "TheTruthSpy",
+  "sync.bk128.com": "XNSpy",
+  "sync.xiz4me.com": "XNSpy",
+  "sys.spyapp.ch": "SpyApp",
+  "tagdps.ru": "Trackplus",
+  "talklog.tools": "TalkLog",
+  "tchsrvce.com": "TalkLog",
+  "techinnovative.net": "KidsShield",
+  "teensafe.net": "Cocospy",
+  "teensoftware.com": "Cocospy",
+  "tel.forensis-lab.com": "SpyApp",
+  "teleszpieg.pl": "LetMeSpy",
+  "test-client.mobilefonex.com": "FlexiSpy",
+  "test.androidlost.com": "AndroidLost",
+  "test.onetouchsecurities.com": "AbsoluTrack",
+  "test.refog.com": "Hoverwatch",
+  "test.send.onemonitar.com": "OneSpy",
+  "tfk7r22klf8vtd8g90jq8qno1tpqhmpe.apps.googleusercontent.com": "Trackplus",
+  "thd.cc": "mSpy",
+  "thecybernanny.com": "Reptilicus",
+  "theispyoo.com": "mSpy",
+  "theodoi24h.com": "KidsShield",
+  "theonespy.com": "TheOneSpy",
+  "thepowerlinegroup.com": "HighsterMobile",
+  "thespyapp.com": "TheTruthSpy",
+  "thetruth-db94a.firebaseio.com": "TheTruthSpy",
+  "thetruthspy.com": "TheTruthSpy",
+  "thetruthspys.com": "TheTruthSpy",
+  "thiefguardbd.com": "AbsoluTrack",
+  "tifamily.net": "KidsShield",
+  "tispy.net": "KidsShield",
+  "topzaloha.cz": "NexSpy",
+  "tr.appmia.com": "AppMia",
+  "traccar-client-app.firebaseio.com": "Traccar",
+  "traccar.org": "Traccar",
+  "tracerspy.net": "KidsShield",
+  "trackerfree.net": "AppSpy",
+  "trackerplus.ru": "Trackplus",
+  "trackier.vip": "Cocospy",
+  "trackine.vip": "Cocospy",
+  "tracking-smartphone.firebaseio.com": "TrackingSmartphone",
+  "tracking.mliteapp.com": "mSpy",
+  "tracking.mspyonline.com": "mSpy",
+  "trackingsmartphone.com": "TrackingSmartphone",
+  "trackji.com": "Trackji",
+  "trackmy.mobi": "EasyPhoneTrack",
+  "trackmyphones-pro.firebaseio.com": "TrackMyPhones",
+  "trackmyphones.com": "TrackMyPhones",
+  "trackpro.vip": "Cocospy",
+  "tracksp-7743c.firebaseio.com": "AiSpyer",
+  "tracksp.in": "AiSpyer",
+  "trackview.net": "TrackView",
+  "trackview.recurly.com": "TrackView",
+  "trkps.com": "FlexiSpy",
+  "true-truck-86810.firebaseio.com": "XNSpy",
+  "truewebmedia.com": "pcTattletale",
+  "tt.spystealth.com": "SpyStealth",
+  "tt.umobix.com": "uMobix",
+  "ttjj.ga": "jjspy",
+  "ttjj.ml": "jjspy",
+  "ttjj.tk": "jjspy",
+  "ttspy.com": "jjspy",
+  "ttspy.net": "jjspy",
+  "ttspy.top": "jjspy",
+  "tun-cos-1258344701.file.myqcloud.com": "Msafely",
+  "turbophonepsy.com": "HighsterMobile",
+  "u1.panspy.com": "PanSpy",
+  "ua.brunoespiao.com.br": "BrunoEspiao",
+  "ua.evaspy.com": "EvaSpy",
+  "ua.tispy.me": "KidsShield",
+  "ua.tispy.net": "KidsShield",
+  "ub.evaspy.com": "EvaSpy",
+  "uc.evaspy.com": "EvaSpy",
+  "ud.evaspy.com": "EvaSpy",
+  "ue.brunoespiao.com.br": "BrunoEspiao",
+  "ue.evaspy.com": "EvaSpy",
+  "ue.maglook.eu": "MagMonitor",
+  "uf.brunoespiao.com.br": "BrunoEspiao",
+  "uf.evaspy.com": "EvaSpy",
+  "uf.maglook.eu": "MagMonitor",
+  "uf1.brunoespiao.com.br": "BrunoEspiao",
+  "ug.evaspy.com": "EvaSpy",
+  "ug1c5v.birxpk.com": "MobileTool",
+  "uh.evaspy.com": "EvaSpy",
+  "ui.evaspy.com": "EvaSpy",
+  "uj.evaspy.com": "EvaSpy",
+  "uk.evaspy.com": "EvaSpy",
+  "ul.evaspy.com": "EvaSpy",
+  "ultimatephonespy.com": "AndroidMonitor",
+  "um.evaspy.com": "EvaSpy",
+  "umobix.com": "uMobix",
+  "un.evaspy.com": "EvaSpy",
+  "unisafe-a342f.firebaseio.com": "Unisafe",
+  "unisafe.su": "Unisafe",
+  "unisafe.techmas.ru": "Unisafe",
+  "uo.evaspy.com": "EvaSpy",
+  "up.evaspy.com": "EvaSpy",
+  "update-service-7e59f.firebaseio.com": "mSpy",
+  "upload.weiguanai.cn": "jjspy",
+  "uq.evaspy.com": "EvaSpy",
+  "ur.brunoespiao.com.br": "BrunoEspiao",
+  "ur.evaspy.com": "EvaSpy",
+  "ur.spyone.pl": "Spyone",
+  "us-central1-api-project-285519687053.cloudfunctions.net": "TrackView",
+  "us-central1-catwatchful-e03b8.cloudfunctions.net": "CatWatchful",
+  "us.umobix.com": "uMobix",
+  "us.xnspy.pro": "TheTruthSpy",
+  "usafe-ca594.firebaseio.com": "Unisafe",
+  "usafe.ru": "Unisafe",
+  "user.mycellspy.com": "MyCellSpy",
+  "user.ownspy.es": "OwnSpy",
+  "user.trackview.net": "TrackView",
+  "user2.trackview.net": "TrackView",
+  "users.awosoft.com": "iKeyMonitor",
+  "users.easemon.com": "iKeyMonitor",
+  "users.thephonem.com": "PhoneMonitor",
+  "v4vw4ytvo4.execute-api.us-east-2.amazonaws.com": "Spyier",
+  "video-recorder-c0419.firebaseio.com": "TrackMyPhones",
+  "viewer.snoopza.com": "Snoopza",
+  "viptelefonprogrami.com": "KidsShield",
+  "viptrack.pro": "Cocospy",
+  "viptrack.ro": "VIPTrack",
+  "virsis.net": "HelloSpy",
+  "vkur.se": "Reptilicus",
+  "vkur1.se": "Reptilicus",
+  "vys.me": "MobiStealth",
+  "waws-prod-blu-247-e7b3.eastus.cloudapp.azure.com": "EasyLogger",
+  "waws-prod-blu-247.sip.azurewebsites.windows.net": "EasyLogger",
+  "web.chyldmonitor.com": "OneSpy",
+  "web.fenced.ai": "Fenced",
+  "web.mobilespy.io": "Fenced",
+  "webdetetive.com.br": "OwnSpy",
+  "webdetetive.era3000.com": "OwnSpy",
+  "webrtc.thd.cc": "mSpy",
+  "webservicesdb.mobiispy.com": "HelloSpy",
+  "webwatcher-child-app.firebaseio.com": "WebWatcher",
+  "webwatcher.com": "WebWatcher",
+  "webwatcherdata.com": "WebWatcher",
+  "webwatchernow.com": "WebWatcher",
+  "wethnc067.xyz": "MobileTool",
+  "weysys.com": "TheTruthSpy",
+  "where-is-my-children.firebase.io": "FindMyKids",
+  "wheresmydroid.com": "WheresMyDroid",
+  "wisemo.com": "WiseMo",
+  "wmdcommander.appspot.com": "WheresMyDroid",
+  "wppspy.tech": "XNSpy",
+  "ws.ttspy.com": "jjspy",
+  "wss.findmykids.org": "FindMyKids",
+  "wt-spy.com": "WtSpy",
+  "www.a-spy.com": "AndroidSpy",
+  "www.aispyer.com": "AiSpyer",
+  "www.android-monitor.ru": "AndroidPolice",
+  "www.android007.com": "Android007",
+  "www.androidlost.com": "AndroidLost",
+  "www.androidmonitor.com": "AndroidMonitor",
+  "www.apk7.biz": "Tracku",
+  "www.app-spy.com": "SpyPhoneApp",
+  "www.appspy.com": "AppSpy",
+  "www.appspy.net": "AppSpy",
+  "www.apptracker.net": "AppSpy",
+  "www.bark.us": "bark",
+  "www.bbiindia.com": "LetMeSpy",
+  "www.blurspy.com": "BlurSpy",
+  "www.brunoespiao.com.br": "BrunoEspiao",
+  "www.cellmonitoring.co": "PhoneSheriff",
+  "www.cellphonespyappon.com": "AppSpy",
+  "www.cerberusapp.com": "Cerberus",
+  "www.cerberusbrasil.com": "Cerberus",
+  "www.childsafetytrackerapp.com": "EasyLogger",
+  "www.clevguard.com": "ClevGuard",
+  "www.e-spy.org": "Tracku",
+  "www.einformatiks.com": "MobiStealth",
+  "www.emobilespy.com": "PhoneSheriff",
+  "www.espiaodecelulargratis.com.br": "MeuSpy",
+  "www.eyezy.com": "mSpy",
+  "www.flexispy.com": "FlexiSpy",
+  "www.fonemonitor.co": "Cocospy",
+  "www.freemobilespy.net": "AppSpy",
+  "www.freephonespy.net": "AppSpy",
+  "www.hiddensmstracker.com": "CallSMSTracker",
+  "www.hiddensystemhealth.com": "CallSMSTracker",
+  "www.hoverwatch.com": "Hoverwatch",
+  "www.imonitorsoft.cn": "iMonitorSpy",
+  "www.imonitorsoft.com": "iMonitorSpy",
+  "www.ioi.life": "AiSpyer",
+  "www.izkid.com": "Tracku",
+  "www.jjspy.com": "jjspy",
+  "www.juju.co.ke": "juju",
+  "www.kidlogger.net": "KidsShield",
+  "www.letmespy.com": "LetMeSpy",
+  "www.maglook.eu": "MagMonitor",
+  "www.minspy.com": "Cocospy",
+  "www.mobile-spy.com": "PhoneSheriff",
+  "www.mobilespy.at": "MobileSpy",
+  "www.mobilespyfree.net": "AppSpy",
+  "www.mobilestealthreview.com": "MobiStealth",
+  "www.mobiletool.ru": "MobileTool",
+  "www.mobistealth.com": "MobiStealth",
+  "www.msafe.xyz": "Tracku",
+  "www.mspy.com": "mSpy",
+  "www.mspyitaly.com": "mSpyitaly",
+  "www.mspyonline.com": "mSpy",
+  "www.mtoolapp.net": "MobileTool",
+  "www.mxspy.com": "TheTruthSpy",
+  "www.mydwnd.com": "XNSpy",
+  "www.netspy.net": "NetSpy",
+  "www.observer.pw": "Observer",
+  "www.pctattletale.com": "pcTattletale",
+  "www.pgv4.com": "SpyApp",
+  "www.phone-spy.com": "PhoneSpy",
+  "www.phonesheriff.com": "PhoneSheriff",
+  "www.phonespying.com": "TheTruthSpy",
+  "www.phonetracker.com": "SpyphoneMobileTracker",
+  "www.realtime-spy-mobile.com": "RealtimeSpy",
+  "www.refog.com": "Hoverwatch",
+  "www.reptilicus.net": "Reptilicus",
+  "www.retinax.com": "PhoneSheriff",
+  "www.riospy.net": "RioSPY",
+  "www.selfspy.com": "KidsShield",
+  "www.seniorsafetyapp.com": "EasyLogger",
+  "www.sentrypc.com": "SentryPC",
+  "www.sentrypc.download": "SentryPC",
+  "www.sentrypc.net": "SentryPC",
+  "www.sentrypconline.com": "SentryPC",
+  "www.shadow-logs.com": "ShadowSpy",
+  "www.shadow-spy.com": "ShadowSpy",
+  "www.shadyspy.com": "ShadySpy",
+  "www.smartguardapp.com": "AbsoluTrack",
+  "www.smstrackerweb.com": "CallSMSTracker",
+  "www.spappmonitoring.com": "EasyPhoneTrack",
+  "www.spclogs.com": "SentryPC",
+  "www.spy-datacenter.com": "EasyPhoneTrack",
+  "www.spy-phone-app.com": "SpyPhoneApp",
+  "www.spy2mobile.com": "Trackplus",
+  "www.spyapp.ch": "SpyApp",
+  "www.spyapp.ro": "SpyApp",
+  "www.spybunker.com": "Android007",
+  "www.spyequipmentuk.co.uk": "MonitorUltra",
+  "www.spyhide.com": "HelloSpy",
+  "www.spyhide.ir": "HelloSpy",
+  "www.spyic.com": "Cocospy",
+  "www.spykontrol.com": "SpyKontrol",
+  "www.spylive360.com": "SpyLive360",
+  "www.spylix.com": "Spylix",
+  "www.spymasterpro.com": "SpyMasterPro",
+  "www.spynote.us": "SpyNote",
+  "www.spyphone.com": "SpyphoneMobileTracker",
+  "www.spyphonereview.com": "FlexiSpy",
+  "www.spyren.com": "AppSpy",
+  "www.spyrix.com": "EvaSpy",
+  "www.spytec.com": "SpyTec",
+  "www.spytech-web.com": "RealtimeSpy",
+  "www.spytomobile.com": "Trackplus",
+  "www.spyzie.com": "Cocospy",
+  "www.surepointspy.com": "HighsterMobile",
+  "www.teensafe.net": "Cocospy",
+  "www.teensoftware.com": "Cocospy",
+  "www.teleszpieg.pl": "LetMeSpy",
+  "www.theonespy.com": "TheOneSpy",
+  "www.thewispy.com": "TheWiSpy",
+  "www.traccar.org": "Traccar",
+  "www.trackerfree.net": "AppSpy",
+  "www.trackingsmartphone.com": "TrackingSmartphone",
+  "www.trackmyphones.com": "TrackMyPhones",
+  "www.ttjj.tk": "jjspy",
+  "www.ttspy.com": "jjspy",
+  "www.vys.me": "MobiStealth",
+  "www.webwatcher.com": "WebWatcher",
+  "www.webwatchernow.com": "WebWatcher",
+  "www.wheresmydroid.com": "WheresMyDroid",
+  "www.wisemo.com": "WiseMo",
+  "www.xvids.us": "AppSpy",
+  "wx.weiguanai.cn": "jjspy",
+  "x.pgv4.com": "SpyApp",
+  "x.securspy.com": "SpyApp",
+  "x.spyapp.ro": "SpyApp",
+  "x1panel.com": "MonitorUltra",
+  "xdspy.app": "XDSpy",
+  "xmyevq.birxpk.com": "MobileTool",
+  "xnore.com": "Xnore",
+  "xnspy.com": "XNSpy",
+  "xnspy.pro": "TheTruthSpy",
+  "xoxospy.com": "BlurSpy",
+  "xpcpanel.com": "MonitorUltra",
+  "xploitwizer.com": "XploitSPY",
+  "xpspy.com": "TheTruthSpy",
+  "xvids.us": "AppSpy",
+  "zdalnakontrola.pl": "LetMeSpy"
+ },
+ "suspicious_ports": {
+  "1604": "DarkComet/Remcos (typischer RAT-Port)",
+  "2404": "Remcos RAT",
+  "5552": "njRAT",
+  "6606": "AsyncRAT",
+  "7707": "AsyncRAT",
+  "8808": "AsyncRAT"
+ },
+ "version": "2026-12-13"
+}
