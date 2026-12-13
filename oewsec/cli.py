@@ -33,7 +33,9 @@ def cmd_audit(args, system: System) -> int:
         if not args.quiet and label != "fertig":
             print(f"  [{i + 1}/{n}] {label} …", file=sys.stderr)
 
-    result = run_audit(system, progress)
+    from oewsec.learning import Learner
+
+    result = run_audit(system, progress, learner=Learner(system))
     if args.json:
         _write(args.json, to_json(result))
     if args.html:
@@ -140,12 +142,118 @@ def cmd_monitor(args, system: System) -> int:
             with open(args.log, "a", encoding="utf-8") as fh:
                 fh.write(time.strftime("%Y-%m-%d ") + line + "\n")
 
-    m = Monitor(system, on_event, interval=args.interval, toast=not args.no_toast)
+    from oewsec import intel
+    from oewsec.learning import Learner
+
+    intel.ensure_loaded(system)
+    m = Monitor(system, on_event, interval=args.interval, toast=not args.no_toast, learner=Learner(system))
     try:
         m.run()
     except KeyboardInterrupt:
         print("Wächter beendet.")
     return 0
+
+
+def cmd_update(args, system: System) -> int:
+    from oewsec import intel, updater
+
+    intel.ensure_loaded(system)
+    r = intel.update(system, force=True, url=args.url)
+    print(r.message)
+    if args.program:
+        info = updater.check()
+        print(info.message)
+        if info.available and args.install:
+            info = updater.download_and_install(system, info)
+            print(info.message)
+        elif info.available and info.url:
+            print(f"Download: {info.url}")
+    return 0 if "fehlgeschlagen" not in r.message else 1
+
+
+def cmd_status(args, system: System) -> int:
+    from oewsec import intel, knowledge as K, selfinfo, trust
+    from oewsec.learning import Learner
+
+    intel.ensure_loaded(system)
+    st = intel.read_state(system)
+    info = K.INTEL_INFO
+    learner = Learner(system)
+    print(f"{APP_NAME} {__version__}")
+    print(f"Bedrohungsdaten: {info['version']} vom {info['generated'] or '-'} ({info['entries']} Einträge, "
+          f"{info['source']}, {'signiert' if info['signed'] else 'unsigniert'})")
+    if st.get("last_check"):
+        print(f"  zuletzt geprüft: {time.strftime('%d.%m.%Y %H:%M', time.localtime(st['last_check']))}"
+              + (f" – Fehler: {st['error']}" if st.get("error") else ""))
+    print(f"Signierschlüssel: {'eingerichtet' if trust.PUBLIC_KEY_HEX else 'NICHT eingerichtet (Programm-Updates nur manuell)'}")
+    print("Lernen: " + (f"Lernphase, noch {learner.days_left()} Tag(e)" if learner.in_learning() else "Lernphase beendet – Neues wird gemeldet")
+          + f"; {learner.known_count()} bekannte Einträge, {len(learner.data['verdicts'])} Entscheidungen")
+    print(f"Hintergrundschutz: {'aktiv beim Anmelden' if selfinfo.autostart_installed(system) else 'aus'}")
+    return 0
+
+
+def _find_target(system: System, target: str):
+    from oewsec.model import Finding
+
+    import re
+
+    if re.match(r"^([a-zA-Z]:[\\/]|\\\\)", target):  # Laufwerkspfad oder UNC
+        return Finding(f"file:{target}", "remote", target, "info", subjects=[target])
+    from oewsec.learning import Learner
+
+    res = run_audit(system, learner=Learner(system))
+    for f in res.findings:
+        if f.check == target:
+            return f
+    return None
+
+
+def cmd_verdict(args, system: System) -> int:
+    from oewsec.learning import Learner
+
+    f = _find_target(system, args.target)
+    if f is None:
+        print(f"Kein Befund mit der Kennung '{args.target}'. Kennungen: oewsec audit --json bericht.json (Feld 'check').")
+        return 1
+    n = Learner(system).set_verdict(f, {"trust": "trusted", "distrust": "malicious", "forget": "forget"}[args.cmd])
+    print({"trust": "Als vertrauenswürdig gemerkt", "distrust": "Als verdächtig gemerkt",
+           "forget": "Entscheidung gelöscht"}[args.cmd] + f": {f.title} ({n} Eintrag/Einträge)")
+    return 0
+
+
+def cmd_learn(args, system: System) -> int:
+    from oewsec.learning import Learner
+
+    learner = Learner(system)
+    if args.reset:
+        learner.reset()
+        print("Gelernter Normalzustand gelöscht – neue Lernphase (7 Tage) beginnt. Ihre Entscheidungen bleiben erhalten.")
+    elif args.finish:
+        learner.finish_learning()
+        print("Lernphase beendet. Ab jetzt wird jeder neue Eintrag gemeldet.")
+    else:
+        print("Lernphase: " + (f"noch {learner.days_left()} Tag(e)" if learner.in_learning() else "beendet"))
+        for kind, items in learner.data["seen"].items():
+            print(f"  {kind}: {len(items)} bekannt")
+    return 0
+
+
+def cmd_background(args, system: System) -> int:
+    from oewsec import selfinfo
+
+    if args.action == "install":
+        print("Hintergrundschutz startet ab jetzt bei jeder Anmeldung:\n  " + selfinfo.install_autostart(system))
+        return 0
+    if args.action == "uninstall":
+        selfinfo.uninstall_autostart(system)
+        print("Hintergrundschutz wird nicht mehr automatisch gestartet.")
+        return 0
+    from oewsec.background import Background
+
+    def on_event(e):
+        if sys.stdout:
+            print(f"{e.time} [{STATUS_LABEL.get(e.level, e.level)}] {e.title}: {e.detail}", flush=True)
+    return Background(system, on_event=on_event).run()
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -177,6 +285,22 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--log", metavar="DATEI")
     m.add_argument("--no-toast", action="store_true", help="keine Windows-Benachrichtigungen")
 
+    u = sub.add_parser("update", help="Bedrohungsdaten jetzt aktualisieren")
+    u.add_argument("--program", action="store_true", help="auch nach neuer Programmversion sehen")
+    u.add_argument("--install", action="store_true", help="neue Programmversion installieren (nur mit gültiger Signatur)")
+    u.add_argument("--url", help=argparse.SUPPRESS)  # zum Testen: andere Feed-Adresse (nur erlaubte GitHub-Hosts)
+    sub.add_parser("status", help="Stand von Bedrohungsdaten, Lernen und Hintergrundschutz")
+    for name, text in (("trust", "Befund/Datei als vertrauenswürdig merken"), ("distrust", "Befund/Datei als verdächtig merken"),
+                       ("forget", "gespeicherte Entscheidung löschen")):
+        t = sub.add_parser(name, help=text)
+        t.add_argument("target", help="Befund-Kennung (Feld 'check' im JSON-Bericht) oder Dateipfad")
+    lp = sub.add_parser("learn", help="gelernten Normalzustand anzeigen/verwalten")
+    g = lp.add_mutually_exclusive_group()
+    g.add_argument("--reset", action="store_true", help="neu lernen")
+    g.add_argument("--finish", action="store_true", help="Lernphase sofort beenden")
+    b = sub.add_parser("background", help="Hintergrundschutz (Wächter + automatische Updates + Wochenprüfung)")
+    b.add_argument("action", nargs="?", choices=("run", "install", "uninstall"), default="run")
+
     sub.add_parser("gui", help="grafische Oberfläche starten (Standard ohne Argumente)")
     return p
 
@@ -184,6 +308,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None, system: System | None = None) -> int:
     args = build_parser().parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
+        if stream is None:  # Fenster-EXE ohne Konsole
+            continue
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
         except Exception:  # noqa: BLE001
@@ -199,5 +325,7 @@ def main(argv: list[str] | None = None, system: System | None = None) -> int:
         return 3
     return {
         "audit": cmd_audit, "harden": cmd_harden, "restore": cmd_restore,
-        "backups": cmd_backups, "monitor": cmd_monitor,
+        "backups": cmd_backups, "monitor": cmd_monitor, "update": cmd_update, "status": cmd_status,
+        "trust": cmd_verdict, "distrust": cmd_verdict, "forget": cmd_verdict, "learn": cmd_learn,
+        "background": cmd_background,
     }[args.cmd](args, system)

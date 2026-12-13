@@ -9,6 +9,56 @@ Es prüft, sichert ab und überwacht im Hintergrund.
 | **Absichern** | Schaltet Telemetrie, Werbe-ID, Recall, Aktivitätsverlauf, Fernzugriff usw. ab. **Jede Änderung wird gesichert** und lässt sich mit „Rückgängig“ zurücknehmen. |
 | **Echtzeit-Wächter** | Meldet sofort per Windows-Benachrichtigung, wenn Kamera oder Mikrofon eingeschaltet werden, sich ein Programm in den Autostart einträgt, ein Proxy oder Stammzertifikat auftaucht, die hosts-Datei verändert wird oder Fernwartungssoftware startet. |
 | **Bericht** | HTML- bzw. JSON-Bericht zum Aufbewahren oder Weitergeben an eine Fachperson. |
+| **Lernt selbstständig** | Lernt den Normalzustand Ihres PCs und meldet danach alles Neue. Merkt sich Ihre Entscheidungen („vertrauenswürdig“ oder „verdächtig“). |
+| **Passt sich neuen Bedrohungen an** | Lädt alle 6 Stunden aktuelle Bedrohungsdaten. Diese stellt GitHub täglich aus öffentlichen Quellen neu zusammen. |
+| **Hintergrundschutz** | Läuft unsichtbar ab der Anmeldung: Wächter, automatische Updates, wöchentliche Vollprüfung. |
+
+## Selbstlernend und immer aktuell
+
+**1. Zentral: täglich neue Bedrohungsdaten.**
+Ein automatischer Ablauf auf GitHub (`.github/workflows/intel.yml`) baut jeden Tag `intel/threats.json` aus diesen Quellen:
+
+| Quelle | Liefert |
+|---|---|
+| [LOLRMM](https://lolrmm.io) | Über 240 Fernwartungs-Tools mit Programmnamen und Spuren auf der Festplatte, z. B. AnyDesk-Protokolle *eingehender* Verbindungen |
+| [stalkerware-indicators](https://github.com/AssoEchap/stalkerware-indicators) | Namen, Webseiten und Steuerserver von über 250 Überwachungs-Apps |
+| [Feodo Tracker](https://feodotracker.abuse.ch) und [ThreatFox](https://threatfox.abuse.ch) (abuse.ch) | Aktive Steuerserver und Datei-Fingerabdrücke von Trojanern, Fernsteuerungen (RATs), Keyloggern und Datendieben |
+| `intel/curated.json` | Von Hand gepflegte Ergänzungen |
+
+Fällt eine Quelle aus, bleiben ihre letzten Daten erhalten. Server-Adressen und Fingerabdrücke, die 90 Tage lang
+nicht mehr gemeldet wurden, fallen automatisch heraus. So sammeln sich keine Fehlalarme an. Jedes installierte
+OEWsec lädt die neuen Daten alle 6 Stunden. Damit vergleicht es zusätzlich:
+- Netzwerkverbindungen mit bekannten Steuerservern von Schadsoftware
+- den DNS-Verlauf mit Servern von Überwachungs-Apps
+- Programme aus Benutzerordnern mit Fingerabdrücken bekannter Schadsoftware
+- Fernwartungs-Protokolle mit eingehenden Zugriffen
+
+**2. Lokal: Lernen auf Ihrem PC.**
+In den ersten 7 Tagen lernt OEWsec, was auf Ihrem PC normal ist: Autostart, Programme mit Kamera- oder
+Mikrofonzugriff, offene Ports, Programme aus Benutzerordnern und Programme mit Internetverbindung. Danach meldet
+es alles Neue, z. B. „Unbekanntes Programm nutzt erstmals die Kamera“. Markieren Sie Befunde als
+**„✓ Vertrauenswürdig“** oder **„✗ Verdächtig“**, merkt es sich das. Bei Dateien speichert es dazu den
+Fingerabdruck (SHA-256): **Wird eine freigegebene Datei später ausgetauscht, schlägt OEWsec Alarm**, statt sie
+weiter zu ignorieren.
+
+**3. Programm-Updates.**
+Ist eine neue Version veröffentlicht, meldet OEWsec sie. Es installiert sie nur dann selbst, wenn sie mit dem
+Projektschlüssel signiert ist (siehe unten).
+
+### Warum die Updates sicher sind
+- Bedrohungsdaten enthalten **nur Daten**: Namen, Adressen und Fingerabdrücke. Sie enthalten keinen Code und keine regulären Ausdrücke.
+- Sie können Erkennungen nur **ergänzen**. Eingebaute Erkennungen können sie nie abschalten, und Windows-Bestandteile (z. B. `svchost.exe`) oder große Plattformen (z. B. `appspot.com`) nie als Bedrohung markieren.
+- Jeder Eintrag wird einzeln geprüft, ungültige Einträge werden verworfen.
+- Downloads gibt es nur per HTTPS und nur von GitHub-Servern. Ältere Daten ersetzen nie neuere (Schutz vor Rückspiel-Angriffen).
+- Mit eingerichtetem Schlüssel ist alles **Ed25519-signiert**. Eine Feed-Signatur gilt nie für ein Programm-Update und umgekehrt.
+
+### Signierschlüssel einrichten (einmalig, empfohlen)
+Ohne Schlüssel funktionieren Bedrohungsdaten-Updates (unsigniert, mit den Schutzregeln oben). Programm-Updates
+müssen Sie dann aber von Hand laden. Mit Schlüssel ist beides signiert und Programm-Updates laufen automatisch:
+
+1. Auf Ihrem PC: `py tools\keygen.py`
+2. Den **privaten** Schlüssel bei GitHub hinterlegen: *Settings → Secrets and variables → Actions → New repository secret*, Name `OEWSEC_SIGNING_KEY`. Speichern Sie ihn sonst nirgends.
+3. Den **öffentlichen** Schlüssel in `oewsec/trust.py` bei `PUBLIC_KEY_HEX` eintragen und committen.
 
 ## Installation
 
@@ -36,6 +86,8 @@ starten Sie dann `START_OEWSEC.bat`. Weitere Pakete braucht das Programm nicht.
    **„Ausgewählte beheben“** wendet nur die markierten Einträge an (mehrere mit Strg+Klick).
 4. **„Rückgängig“** stellt den Zustand vor der letzten Änderung wieder her.
 5. **„Wächter starten“** überwacht den PC, solange das Fenster offen ist.
+6. **„Hintergrundschutz an/aus“** lässt OEWsec unsichtbar ab jeder Anmeldung laufen. Meldungen erscheinen als Windows-Benachrichtigung, das Protokoll steht in `%LOCALAPPDATA%\OEWsec\oewsec.log`.
+7. **„✓ Vertrauenswürdig“ / „✗ Verdächtig“** bringt dem Programm bei, wie es markierte Befunde künftig bewerten soll.
 
 ## Bedienung (Kommandozeile)
 
@@ -48,6 +100,11 @@ oewsec harden --fix recall rdp     :: einzelne Maßnahmen
 oewsec harden --recommended --dry-run
 oewsec restore                     :: letzte Änderung rückgängig
 oewsec monitor --log waechter.log  :: Echtzeit-Wächter (Strg+C beendet)
+oewsec status                      :: Stand von Bedrohungsdaten, Lernen, Hintergrundschutz
+oewsec update [--program]          :: Bedrohungsdaten (und Programmversion) jetzt prüfen
+oewsec background install          :: Hintergrundschutz ab Anmeldung einschalten (uninstall = aus)
+oewsec trust C:\Pfad\tool.exe       :: Datei als vertrauenswürdig merken (distrust / forget)
+oewsec learn [--finish | --reset]  :: Lernphase anzeigen, beenden oder neu beginnen
 ```
 
 Aus dem Quellcode rufen Sie dasselbe mit `py -m oewsec …` auf. Die Sicherungen liegen unter

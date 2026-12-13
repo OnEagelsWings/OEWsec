@@ -47,18 +47,32 @@ def light_snapshot(system: System) -> dict:
     return snap
 
 
-def heavy_snapshot(system: System) -> dict:
-    snap: dict = {"spy": set(), "listen": set()}
-    procs = system.processes()
-    names = {p.pid: p.name for p in procs}
+def heavy_snapshot(system: System, procs=None, conns=None) -> dict:
+    snap: dict = {"spy": set(), "listen": set(), "userprocs": set(), "outbound": set(), "c2": set()}
+    procs = system.processes() if procs is None else procs
+    conns = system.tcp_connections() if conns is None else conns
+    by_pid = {p.pid: p for p in procs}
     for p in procs:
         n = p.name.lower()
-        label = K.REMOTE_ACCESS_PROCESSES.get(n) or K.SPYWARE_PROCESSES.get(n) or match_spyware(n)
+        label = None if n in K.NEVER_FLAG else (
+            K.REMOTE_ACCESS_PROCESSES.get(n) or K.SPYWARE_PROCESSES.get(n) or match_spyware(n)
+            or K.match_feed_spyware(n[:-4] if n.endswith(".exe") else n))
         if label:
             snap["spy"].add(f"{label}: {p.name} ({p.path or 'Pfad unbekannt'})")
-    for c in system.tcp_connections():
-        if c.state.lower() == "listen" and not c.local_address.startswith(("127.", "::1")):
-            snap["listen"].add(f"Port {c.local_port} – {names.get(c.pid, f'PID {c.pid}')}")
+        if p.path and K.is_user_writable(p.path):
+            snap["userprocs"].add(p.path)
+    for c in conns:
+        p = by_pid.get(c.pid)
+        name = p.name if p else f"PID {c.pid}"
+        state = c.state.lower()
+        if state == "listen" and not c.local_address.startswith(("127.", "::1")):
+            snap["listen"].add(f"Port {c.local_port} – {name}")
+        elif state == "established" and not K.is_private_or_local(c.remote_address):
+            if p and p.path:
+                snap["outbound"].add(p.path)
+            ip = c.remote_address.lower().removeprefix("::ffff:")
+            if ip in K.C2_IPS:
+                snap["c2"].add(f"{name} → {ip}:{c.remote_port} ({K.C2_IPS[ip]})")
     return snap
 
 
@@ -92,7 +106,29 @@ def diff(old: dict, new: dict) -> list[Event]:
             port = int(s.split()[1]) if s.split()[1].isdigit() else 0
             level = "risk" if port in K.SUSPICIOUS_LISTEN_PORTS else "info"
             ev.append(Event(ts, level, "Neuer offener Netzwerk-Port", s))
+    if "c2" in new:
+        for s in sorted(new["c2"] - old.get("c2", set())):
+            ev.append(Event(ts, "risk", "Verbindung zu bekanntem Schadsoftware-Server!", s))
     return ev
+
+
+_LEARN_LEVEL = {"webcam": "risk", "microphone": "risk", "autostart": "warn", "spy": "warn",
+                "userprocs": "warn", "outbound": "info", "listen": "info"}
+_LEARN_TITLE = {
+    "webcam": "Unbekanntes Programm nutzt erstmals die Kamera",
+    "microphone": "Unbekanntes Programm nutzt erstmals das Mikrofon",
+    "autostart": "Bisher unbekannter Autostart-Eintrag",
+    "spy": "Erstmals gesehen: Fernwartungs-/Überwachungs-Programm",
+    "userprocs": "Neues Programm aus Benutzerordner gestartet",
+    "outbound": "Programm sendet erstmals ins Internet",
+    "listen": "Erstmals geöffneter Netzwerk-Port",
+}
+
+
+def learning_events(new_by_kind: dict[str, list[str]]) -> list[Event]:
+    ts = time.strftime("%H:%M:%S")
+    return [Event(ts, _LEARN_LEVEL.get(kind, "info"), _LEARN_TITLE.get(kind, kind), item)
+            for kind, items in new_by_kind.items() for item in items]
 
 
 def notify(system: System, title: str, text: str) -> None:
@@ -114,8 +150,11 @@ def notify(system: System, title: str, text: str) -> None:
 
 class Monitor:
     def __init__(self, system: System, on_event: Callable[[Event], None], interval: float = 3.0,
-                 heavy_every: int = 10, toast: bool = True):
+                 heavy_every: int = 10, toast: bool = True, learner=None,
+                 on_tick: Callable[[], None] | None = None):
         self.system = system
+        self.learner = learner
+        self.on_tick = on_tick
         self.on_event = on_event
         self.interval = interval
         self.heavy_every = max(1, heavy_every)
@@ -136,7 +175,9 @@ class Monitor:
         except Exception:  # noqa: BLE001
             pass
         # Was beim Start schon läuft, einmal melden:
-        self._emit(diff({}, {k: state[k] for k in ("webcam", "microphone", "spy") if k in state}))
+        self._emit(diff({}, {k: state[k] for k in ("webcam", "microphone", "spy", "c2") if k in state}))
+        if self.learner is not None:
+            self._emit(learning_events(self.learner.observe_snapshot(state)))
         tick = 0
         while not self._stop.wait(self.interval):
             tick += 1
@@ -145,7 +186,11 @@ class Monitor:
                 if tick % self.heavy_every == 0:
                     new.update(heavy_snapshot(self.system))
                 self._emit(diff(state, new))
+                if self.learner is not None:
+                    self._emit(learning_events(self.learner.observe_snapshot(new)))
                 state.update(new)
+                if self.on_tick is not None:
+                    self.on_tick()
             except Exception as exc:  # noqa: BLE001
                 self.on_event(Event(time.strftime("%H:%M:%S"), "info", "Wächter: Prüfung fehlgeschlagen", str(exc)[:200]))
 
@@ -156,6 +201,11 @@ class Monitor:
 
     def stop(self) -> None:
         self._stop.set()
+        if self.learner is not None:
+            try:
+                self.learner.save()
+            except OSError:
+                pass
 
     @property
     def running(self) -> bool:

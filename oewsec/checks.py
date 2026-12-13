@@ -6,6 +6,7 @@ import datetime as dt
 import hashlib
 import ntpath
 import re
+import time
 from typing import Callable
 
 from oewsec import knowledge as K
@@ -17,8 +18,9 @@ from oewsec.system import HKCU, HKLM, Connection, Process, System
 class Context:
     """Teilt teure Abfragen (Prozesse, Verbindungen) zwischen den Prüfungen."""
 
-    def __init__(self, system: System):
+    def __init__(self, system: System, learner=None):
         self.system = system
+        self.learner = learner
         self._processes: list[Process] | None = None
         self._connections: list[Connection] | None = None
 
@@ -127,6 +129,7 @@ def check_devices(ctx: Context, now: dt.datetime | None = None) -> list[Finding]
                     f"Unsigniertes Programm aus Benutzerordner hat {label} benutzt", "risk",
                     "Programme aus AppData/Temp/Downloads ohne gültige Signatur sind typisch für Spionage-Software.",
                     [f"{u['path']} – zuletzt {u['start']:%d.%m.%Y %H:%M} UTC" for u in bad],
+                    subjects=sorted({u["path"] for u in bad}),
                 ))
         if recent:
             out.append(Finding(
@@ -195,7 +198,9 @@ def _entry_key(e: dict) -> str:
 def check_autostart(ctx: Context) -> list[Finding]:
     system = ctx.system
     out: list[Finding] = []
-    entries = autostart_entries(system)
+    from oewsec.selfinfo import is_own_autostart
+
+    entries = [e for e in autostart_entries(system) if not is_own_autostart(system, e)]
     sigs = system.signatures([e["exe"] for e in entries if e["exe"] and not e["exe"].lower().endswith(".lnk")])
     listing = []
     for e in entries:
@@ -228,7 +233,8 @@ def check_autostart(ctx: Context) -> list[Finding]:
                 recommended=False, category="autostart", severity=status,
             )
         out.append(Finding(f"autostart:{_entry_key(e)}", "autostart", f"Verdächtiger Autostart: {e['name']}", status,
-                           f"{why}. Quelle: {e['source']}", [e["command"]], fix))
+                           f"{why}. Quelle: {e['source']}", [e["command"]], fix,
+                           subjects=[exe] if exe and not exe.lower().endswith(".lnk") else []))
     out.append(Finding("autostart:list", "autostart", f"Autostart-Programme ({len(entries)} insgesamt)", "info",
                        "Unauffällige Einträge. Unbekannte Programme können Sie im Task-Manager unter 'Autostart' deaktivieren.",
                        listing))
@@ -289,7 +295,8 @@ def check_scheduled_tasks(ctx: Context) -> list[Finding]:
             reason = "unsigniertes Programm aus einem Benutzerordner"
         if reason:
             out.append(Finding(f"tasks:{name}", "autostart", f"Verdächtige geplante Aufgabe: {r.get('Name')}", "risk",
-                               f"{reason}. Prüfen/Löschen in der Aufgabenplanung (taskschd.msc).", [name, cmd]))
+                               f"{reason}. Prüfen/Löschen in der Aufgabenplanung (taskschd.msc).", [name, cmd],
+                               subjects=[exe] if exe else []))
         else:
             listing.append(f"{name}: {cmd}")
     out.append(Finding("tasks:list", "autostart", f"Geplante Aufgaben von Drittanbietern ({len(rows)})", "info",
@@ -344,16 +351,20 @@ def check_remote_tools(ctx: Context) -> list[Finding]:
     out: list[Finding] = []
     running_remote: dict[str, list[str]] = {}
     running_spy: dict[str, list[str]] = {}
+    paths: dict[str, set[str]] = {}
     for p in ctx.processes():
         n = p.name.lower()
-        if n in K.REMOTE_ACCESS_PROCESSES:
-            running_remote.setdefault(K.REMOTE_ACCESS_PROCESSES[n], []).append(f"{p.name} (PID {p.pid}) {p.path or ''}".strip())
-        label = K.SPYWARE_PROCESSES.get(n) or match_spyware(n)
+        line = f"{p.name} (PID {p.pid}) {p.path or ''}".strip()
+        label = K.SPYWARE_PROCESSES.get(n) or match_spyware(n) or K.match_feed_spyware(n[:-4] if n.endswith(".exe") else n)
         if label:
-            running_spy.setdefault(label, []).append(f"{p.name} (PID {p.pid}) {p.path or ''}".strip())
+            running_spy.setdefault(label, []).append(line)
+            paths.setdefault("spy:" + label, set()).add(p.path or "")
+        elif n in K.REMOTE_ACCESS_PROCESSES and n not in K.NEVER_FLAG:
+            running_remote.setdefault(K.REMOTE_ACCESS_PROCESSES[n], []).append(line)
+            paths.setdefault("remote:" + K.REMOTE_ACCESS_PROCESSES[n], set()).add(p.path or "")
     installed_spy = {}
     for name in installed_programs(ctx.system):
-        label = match_spyware(name)
+        label = match_spyware(name) or K.match_feed_spyware(name)
         if label:
             installed_spy.setdefault(label, []).append(name)
 
@@ -361,7 +372,8 @@ def check_remote_tools(ctx: Context) -> list[Finding]:
         out.append(Finding(f"spy:running:{label}", "remote", f"Überwachungs-Software läuft: {label}", "risk",
                            "Dieses Programm zeichnet typischerweise Tastatureingaben, Bildschirm oder Aktivitäten auf. "
                            "Wenn Sie es nicht selbst (bzw. Ihr Arbeitgeber auf einem Dienstgerät) installiert haben: "
-                           "deinstallieren, Passwörter von einem sauberen Gerät aus ändern.", ev))
+                           "deinstallieren, Passwörter von einem sauberen Gerät aus ändern.", ev,
+                           subjects=sorted(x for x in paths.get("spy:" + label, ()) if x)))
     for label, ev in sorted(installed_spy.items()):
         if label not in running_spy:
             out.append(Finding(f"spy:installed:{label}", "remote", f"Überwachungs-Software installiert: {label}", "risk",
@@ -370,7 +382,7 @@ def check_remote_tools(ctx: Context) -> list[Finding]:
         out.append(Finding(f"remote:running:{label}", "remote", f"Fernwartungs-Programm aktiv: {label}", "warn",
                            "Damit kann jemand Ihren Bildschirm sehen und Ihren PC steuern. Wenn Sie es nicht gerade selbst "
                            "benutzen: beenden und ggf. deinstallieren. Betrüger ('Microsoft-Support') installieren genau solche Programme.",
-                           ev))
+                           ev, subjects=sorted(x for x in paths.get("remote:" + label, ()) if x)))
     if not out:
         out.append(Finding("remote:none", "remote", "Keine bekannte Fernwartungs- oder Überwachungs-Software aktiv", "ok"))
     return out
@@ -391,7 +403,8 @@ def check_untrusted_processes(ctx: Context) -> list[Finding]:
     return [Finding("proc:unsigned", "remote", f"{len(bad)} unsignierte(s) Programm(e) aus Benutzerordnern laufen", status,
                     "Viele harmlose Tools laufen so – aber auch fast jede Spionage-Software. Prüfen Sie unbekannte Einträge, "
                     "z. B. mit Rechtsklick → 'Mit Microsoft Defender überprüfen' oder auf virustotal.com.",
-                    [f"{path} (PID {', '.join(map(str, pids))})" for path, pids in sorted(bad.items())])]
+                    [f"{path} (PID {', '.join(map(str, pids))})" for path, pids in sorted(bad.items())],
+                    subjects=sorted(bad))]
 
 
 # ---------------------------------------------------------------------------
@@ -421,7 +434,8 @@ def check_network(ctx: Context) -> list[Finding]:
         out.append(Finding("net:listen-userdir", "network", "Programm aus Benutzerordner wartet auf Verbindungen", "risk",
                            "Ein Programm aus AppData/Temp/Downloads hat einen Netzwerk-Port geöffnet. Spionage- und Fernsteuerungs-"
                            "Software arbeitet so (Ausnahmen: z. B. Spiele, Spotify, Entwickler-Tools).",
-                           sorted({f"Port {c.local_port} – {ppath(c.pid)}" for c in user_listen})))
+                           sorted({f"Port {c.local_port} – {ppath(c.pid)}" for c in user_listen}),
+                           subjects=sorted({ppath(c.pid) for c in user_listen if ppath(c.pid)})))
     out.append(Finding("net:listen", "network", f"Offene Ports ({len({c.local_port for c in listen})})", "info",
                        "Programme, die Verbindungen aus dem Netzwerk annehmen. Die Windows-Firewall sollte diese von außen blockieren.",
                        sorted({f"{c.local_address}:{c.local_port} – {pname(c.pid)}" for c in listen})[:80]))
@@ -432,15 +446,17 @@ def check_network(ctx: Context) -> list[Finding]:
         by_proc.setdefault(c.pid, set()).add(f"{c.remote_address}:{c.remote_port}")
     paths = [ppath(pid) for pid in by_proc if ppath(pid)]
     sigs = ctx.system.signatures([p for p in paths if p and K.is_user_writable(p)])
-    sending = []
+    sending, sending_paths = [], set()
     for pid, remotes in by_proc.items():
         path = ppath(pid)
         s = sigs.get(path) if path else None
         if s and not s.valid and s.status not in ("Missing", "Unknown"):
             sending.append(f"{path} → {', '.join(sorted(remotes)[:5])}")
+            sending_paths.add(path)
     if sending:
         out.append(Finding("net:unsigned-outbound", "network", "Unsigniertes Programm aus Benutzerordner sendet ins Internet", "risk",
-                           "Spionage-Software muss ihre Daten nach draußen schicken. Prüfen Sie diese Programme genau.", sorted(sending)))
+                           "Spionage-Software muss ihre Daten nach draußen schicken. Prüfen Sie diese Programme genau.", sorted(sending),
+                           subjects=sorted(sending_paths)))
     out.append(Finding("net:outbound", "network", f"Programme mit Internetverbindungen ({len(by_proc)})", "info",
                        "Aktuell bestehende Verbindungen ins Internet, nach Programm.",
                        sorted(f"{pname(pid)}: {len(r)} Verbindung(en)" for pid, r in by_proc.items())[:80]))
@@ -632,6 +648,136 @@ def check_bitlocker(ctx: Context) -> list[Finding]:
 
 
 # ---------------------------------------------------------------------------
+# Abgleich mit Bedrohungsdaten (werden laufend aktualisiert)
+# ---------------------------------------------------------------------------
+def check_c2_connections(ctx: Context) -> list[Finding]:
+    if not K.C2_IPS:
+        return []
+    procs = ctx.process_by_pid()
+    hits, subjects = [], set()
+    for c in ctx.connections():
+        ip = c.remote_address.lower().removeprefix("::ffff:")
+        fam = K.C2_IPS.get(ip)
+        if fam:
+            p = procs.get(c.pid)
+            hits.append(f"{p.name if p else f'PID {c.pid}'} → {ip}:{c.remote_port} ({fam})")
+            if p and p.path:
+                subjects.add(p.path)
+    if not hits:
+        return [Finding("intel:c2", "network", f"Keine Verbindung zu {len(K.C2_IPS)} bekannten Angreifer-Servern", "ok")]
+    return [Finding("intel:c2", "network", "Verbindung zu bekanntem Steuerserver von Schadsoftware!", "risk",
+                    "Ein Programm spricht gerade mit einem Server, der als Kommandozentrale von Schadsoftware (Trojaner, "
+                    "Fernsteuerung, Datendiebe) bekannt ist. Netzwerkkabel/WLAN trennen und den PC mit Microsoft Defender "
+                    "Offline prüfen.", sorted(set(hits)), subjects=sorted(subjects))]
+
+
+def check_dns_cache(ctx: Context) -> list[Finding]:
+    if not (K.STALKERWARE_DOMAINS or K.C2_DOMAINS):
+        return []
+    rows = ctx.system.ps_json("Get-DnsClientCache | Select-Object -ExpandProperty Entry -Unique | ForEach-Object { [pscustomobject]@{e=[string]$_} }")
+    stalk, c2 = set(), set()
+    for r in rows:
+        host = str(r.get("e") or "")
+        lab = K.match_domain(host, K.STALKERWARE_DOMAINS)
+        if lab:
+            stalk.add(f"{host} ({lab})")
+        lab = K.match_domain(host, K.C2_DOMAINS)
+        if lab:
+            c2.add(f"{host} ({lab})")
+    out = []
+    if stalk:
+        out.append(Finding("intel:dns-stalkerware", "remote", "Kontakt zu Servern von Überwachungs-Apps", "risk",
+                           "Dieser PC hat kürzlich Adressen von Stalkerware-Anbietern aufgerufen. Das kann ein Besuch der "
+                           "Webseite gewesen sein – oder eine Überwachungs-App, die Daten hochlädt.", sorted(stalk)))
+    if c2:
+        out.append(Finding("intel:dns-c2", "network", "Kontakt zu bekannten Schadsoftware-Servern", "risk",
+                           "Diese Adressen gehören laut aktuellen Bedrohungsdaten zu Schadsoftware-Infrastruktur.", sorted(c2)))
+    if not out:
+        out.append(Finding("intel:dns", "network", "Keine Kontakte zu bekannten Spionage-/Schadsoftware-Servern", "ok",
+                           f"{len(rows)} kürzlich aufgerufene Adressen mit {len(K.STALKERWARE_DOMAINS) + len(K.C2_DOMAINS)} "
+                           "bekannten verglichen."))
+    return out
+
+
+def check_bad_hashes(ctx: Context) -> list[Finding]:
+    """Fingerabdrücke von Programmen aus Benutzerordnern mit bekannter Schadsoftware vergleichen."""
+    if not K.BAD_HASHES:
+        return []
+    cands = {p.path for p in ctx.processes() if p.path and K.is_user_writable(p.path)}
+    cands |= {e["exe"] for e in autostart_entries(ctx.system) if e["exe"] and K.is_user_writable(e["exe"])}
+    hits = []
+    for path in sorted(cands)[:300]:
+        h = ctx.system.file_sha256(path)
+        if h and h in K.BAD_HASHES:
+            hits.append((path, K.BAD_HASHES[h]))
+    if not hits:
+        return [Finding("intel:hashes", "remote", f"{len(cands)} Programme aus Benutzerordnern: keine bekannte Schadsoftware", "ok")]
+    return [Finding("intel:hashes", "remote", "Bekannte Schadsoftware gefunden!", "risk",
+                    "Der Fingerabdruck dieser Dateien stimmt exakt mit bekannter Schadsoftware überein. Datei mit Microsoft "
+                    "Defender entfernen, danach alle Passwörter von einem anderen Gerät aus ändern.",
+                    [f"{p} = {lab}" for p, lab in hits], subjects=[p for p, _ in hits])]
+
+
+def check_rmm_traces(ctx: Context) -> list[Finding]:
+    """Spuren von Fernwartungs-Sitzungen (z. B. Protokolle eingehender Verbindungen)."""
+    if not K.RMM_ARTIFACTS:
+        return []
+    incoming, traces = [], set()
+    for a in K.RMM_ARTIFACTS:
+        path = ctx.system.expand(a["path"])
+        if "%" in path or not ctx.system.file_exists(path):
+            continue
+        if a["kind"] == "connection_log":
+            text = ctx.system.read_tail(path) or ""
+            lines = [ln.strip() for ln in text.splitlines() if "incoming" in ln.lower()]
+            if lines:
+                incoming.append(f"{a['tool']}: {path}")
+                incoming += [f"    {ln[:160]}" for ln in lines[-8:]]
+                continue
+        traces.add(f"{a['tool']}: {path}")
+    out = []
+    if incoming:
+        out.append(Finding("intel:rmm-incoming", "remote", "Protokollierte EINGEHENDE Fernzugriffe gefunden", "warn",
+                           "Auf diesen PC wurde per Fernwartung zugegriffen. Prüfen Sie Datum und Uhrzeit: Waren Sie das bzw. "
+                           "jemand, dem Sie das erlaubt haben?", incoming))
+    if traces:
+        out.append(Finding("intel:rmm-traces", "remote", "Spuren von Fernwartungs-Programmen", "info",
+                           "Diese Programme wurden auf dem PC benutzt oder installiert.", sorted(traces)))
+    return out
+
+
+def check_learning(ctx: Context) -> list[Finding]:
+    """Was ist seit Ende der Lernphase neu hinzugekommen?"""
+    learner = ctx.learner
+    if learner is None:
+        return []
+    from oewsec.learning import KIND_LABELS
+    from oewsec.monitor import heavy_snapshot, light_snapshot
+
+    snap = light_snapshot(ctx.system)
+    snap.update(heavy_snapshot(ctx.system, ctx.processes(), ctx.connections()))
+    learner.observe_snapshot(snap)
+    learner.save()
+    if learner.in_learning():
+        return [Finding("learn:status", "autostart", f"Lernphase: noch {learner.days_left()} Tag(e)", "info",
+                        f"OEWsec lernt den Normalzustand dieses PCs ({learner.known_count()} Einträge bekannt). Danach meldet "
+                        "es alles, was neu dazukommt.")]
+    recent = learner.recent_new(days=14)
+    if not recent:
+        return [Finding("learn:new", "autostart", "Nichts Unbekanntes seit Ende der Lernphase", "ok",
+                        f"{learner.known_count()} bekannte Einträge.")]
+    out = []
+    for kind, items in recent.items():
+        status = "warn" if kind in ("autostart", "webcam", "microphone", "spy") else "info"
+        out.append(Finding(f"learn:new:{kind}", "autostart" if kind == "autostart" else "remote",
+                           f"Neu seit Lernphase: {KIND_LABELS.get(kind, kind)} ({len(items)})", status,
+                           "Diese Einträge gab es während der Lernphase noch nicht. Wenn Sie das Programm selbst installiert "
+                           "haben, ist alles in Ordnung.",
+                           [f"{time.strftime('%d.%m.%Y %H:%M', time.localtime(ts))}  {item}" for ts, item in items[:40]]))
+    return out
+
+
+# ---------------------------------------------------------------------------
 ALL_CHECKS: list[tuple[str, Callable[[Context], list[Finding]], str]] = [
     ("Datenschutz-Einstellungen", check_catalog, "privacy"),
     ("Kamera & Mikrofon", check_devices, "devices"),
@@ -648,4 +794,9 @@ ALL_CHECKS: list[tuple[str, Callable[[Context], list[Finding]], str]] = [
     ("Virenschutz-Ausnahmen", check_defender_exclusions, "defense"),
     ("Firewall", check_firewall, "defense"),
     ("BitLocker", check_bitlocker, "defense"),
+    ("Steuerserver von Schadsoftware", check_c2_connections, "network"),
+    ("DNS-Verlauf", check_dns_cache, "network"),
+    ("Bekannte Schadsoftware (Fingerabdrücke)", check_bad_hashes, "remote"),
+    ("Spuren von Fernzugriffen", check_rmm_traces, "remote"),
+    ("Abgleich mit dem gelernten Normalzustand", check_learning, "autostart"),
 ]

@@ -154,7 +154,10 @@ _SCRIPT_HOSTS = ("powershell", "pwsh", "wscript", "cscript", "mshta", "cmd.exe",
 
 def suspicious_command(cmd: str) -> str | None:
     """Liefert einen Grund, wenn eine Befehlszeile typisch für Schadsoftware ist."""
-    c = cmd.lower()
+    c = cmd.lower()[:4000]
+    for needles, reason in COMMAND_PATTERNS:
+        if all(n in c for n in needles):
+            return reason
     if re.search(r"\s-(e|en|enc|encodedcommand)\s", c + " ") and ("powershell" in c or "pwsh" in c):
         return "verschlüsselter PowerShell-Befehl (-EncodedCommand)"
     if ("powershell" in c or "pwsh" in c) and ("-w hidden" in c or "-windowstyle hidden" in c):
@@ -203,3 +206,87 @@ def is_private_or_local(ip: str) -> bool:
         return True
     m = re.match(r"(?:::ffff:)?172\.(\d+)\.", ip)
     return bool(m and 16 <= int(m.group(1)) <= 31)
+
+
+# ---------------------------------------------------------------------------
+# Durch Bedrohungsdaten-Updates erweiterbar (siehe oewsec/intel.py).
+# Updates können nur ERGÄNZEN; die eingebauten Einträge bleiben immer erhalten.
+# ---------------------------------------------------------------------------
+FEED_SPYWARE_NAMES: dict[str, str] = {}      # Name (klein) -> Produkt; Wortgrenzen-Treffer
+STALKERWARE_DOMAINS: dict[str, str] = {}     # Domain -> Produkt
+C2_DOMAINS: dict[str, str] = {}              # Domain -> Schadsoftware-Familie
+C2_IPS: dict[str, str] = {}                  # IP -> Schadsoftware-Familie
+BAD_HASHES: dict[str, str] = {}              # SHA-256 -> Schadsoftware
+COMMAND_PATTERNS: list[tuple[tuple[str, ...], str]] = []
+RMM_ARTIFACTS: list[dict] = []               # {"path", "tool", "kind"}
+INTEL_INFO: dict = {"version": "eingebaut", "generated": "", "source": "eingebaut", "signed": False, "entries": 0}
+
+# Diese Namen werden NIE als Fernwartung/Spyware gemeldet, auch wenn ein
+# Feed sie enthält (Windows-Bestandteile und zu allgemeine Namen).
+NEVER_FLAG = {
+    "dwm.exe", "svchost.exe", "explorer.exe", "conhost.exe", "rundll32.exe", "msiexec.exe", "powershell.exe",
+    "pwsh.exe", "cmd.exe", "services.exe", "lsass.exe", "winlogon.exe", "csrss.exe", "smss.exe", "taskhostw.exe",
+    "sihost.exe", "ctfmon.exe", "runtimebroker.exe", "searchhost.exe", "startmenuexperiencehost.exe", "spoolsv.exe",
+    "wininit.exe", "dllhost.exe", "audiodg.exe", "fontdrvhost.exe", "msedge.exe", "chrome.exe", "firefox.exe",
+    "agent.exe", "client.exe", "server.exe", "service.exe", "setup.exe", "install.exe", "installer.exe",
+    "update.exe", "updater.exe", "autoupdate.exe", "launcher.exe", "helper.exe", "uninstall.exe", "app.exe",
+    "main.exe", "host.exe", "start.exe", "run.exe", "monitor.exe", "tray.exe", "viewer.exe", "remote.exe",
+    "support.exe", "connect.exe", "node.exe", "python.exe", "pythonw.exe", "java.exe", "javaw.exe", "oewsec.exe",
+    "oewsec-cli.exe", "msedgewebview2.exe", "teams.exe", "ms-teams.exe", "zoom.exe", "skype.exe",
+}
+
+# Gemeinsam genutzte Plattform-Domains: NIE als Ganzes melden (nur Unterdomains).
+SHARED_DOMAINS = {
+    "appspot.com", "firebaseio.com", "firebaseapp.com", "web.app", "amazonaws.com", "cloudfront.net",
+    "googleapis.com", "google.com", "github.io", "github.com", "githubusercontent.com", "herokuapp.com",
+    "azurewebsites.net", "windows.net", "blogspot.com", "wordpress.com", "000webhostapp.com", "ngrok.io",
+    "ngrok-free.app", "duckdns.org", "no-ip.com", "ddns.net", "cloudflare.com", "workers.dev", "pages.dev",
+    "vercel.app", "netlify.app", "telegram.org", "t.me", "discord.com", "discordapp.com", "dropbox.com",
+    "onedrive.live.com", "live.com", "microsoft.com", "apple.com", "icloud.com", "facebook.com",
+    "play.google.com", "googleusercontent.com", "gstatic.com", "akamaihd.net", "azureedge.net",
+}
+
+import copy as _copy  # noqa: E402
+
+_BUILTIN = {
+    name: _copy.deepcopy(globals()[name])
+    for name in ("REMOTE_ACCESS_PROCESSES", "SPYWARE_KEYWORDS", "SPYWARE_PROCESSES", "SUSPICIOUS_LISTEN_PORTS")
+}
+_BUILTIN_PROTECTED = PROTECTED_DOMAINS
+
+
+def reset_to_builtin() -> None:
+    """Alle Feed-Ergänzungen entfernen (Container werden an Ort und Stelle geleert)."""
+    global PROTECTED_DOMAINS
+    for name, value in _BUILTIN.items():
+        target = globals()[name]
+        target.clear()
+        target.update(_copy.deepcopy(value))
+    PROTECTED_DOMAINS = _BUILTIN_PROTECTED
+    for d in (FEED_SPYWARE_NAMES, STALKERWARE_DOMAINS, C2_DOMAINS, C2_IPS, BAD_HASHES):
+        d.clear()
+    COMMAND_PATTERNS.clear()
+    RMM_ARTIFACTS.clear()
+    INTEL_INFO.clear()
+    INTEL_INFO.update({"version": "eingebaut", "generated": "", "source": "eingebaut", "signed": False, "entries": 0})
+
+
+def match_feed_spyware(text: str) -> str | None:
+    """Treffer auf Namen aus den Bedrohungsdaten – nur als ganzes Wort."""
+    if not FEED_SPYWARE_NAMES or not text:
+        return None
+    t = " " + re.sub(r"[^a-z0-9]+", " ", text.lower()) + " "
+    for name, label in FEED_SPYWARE_NAMES.items():
+        if f" {name} " in t:
+            return label
+    return None
+
+
+def match_domain(host: str, table: dict[str, str]) -> str | None:
+    h = host.lower().rstrip(".")
+    parts = h.split(".")
+    for i in range(len(parts) - 1):
+        label = table.get(".".join(parts[i:]))
+        if label:
+            return label
+    return None

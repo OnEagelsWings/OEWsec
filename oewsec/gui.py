@@ -36,7 +36,12 @@ def run_gui() -> int:
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
+    from oewsec import intel, knowledge as K, selfinfo, trust, updater
+    from oewsec.learning import Learner
+
     system = get_system()
+    intel.ensure_loaded(system)
+    learner = Learner(system)
     root = tk.Tk()
     root.title(f"{APP_NAME} {__version__}")
     root.geometry("1100x720")
@@ -72,6 +77,17 @@ def run_gui() -> int:
     verdict = tk.Label(root, text="Klicken Sie auf 'System prüfen'. Die Prüfung ändert nichts an Ihrem System.",
                        anchor="w", padx=10, pady=8, bg="#eaecf0", font=("Segoe UI", 10))
     verdict.pack(fill="x", padx=10)
+    status_line = ttk.Label(root, text="", padding=(12, 4), foreground="#475467")
+    status_line.pack(fill="x")
+
+    def refresh_status():
+        info = K.INTEL_INFO
+        learn = (f"Lernphase: noch {learner.days_left()} Tag(e)" if learner.in_learning()
+                 else "Lernphase beendet – Neues wird gemeldet")
+        bg = "an" if system.is_windows and selfinfo.autostart_installed(system) else "aus"
+        status_line.configure(text=f"Bedrohungsdaten: {info['version']} ({info['entries']} Einträge, "
+                                   f"{'signiert' if info['signed'] else 'unsigniert'})   ·   {learn} "
+                                   f"({learner.known_count()} bekannt)   ·   Hintergrundschutz: {bg}")
 
     bar = ttk.Frame(root, padding=(10, 8))
     bar.pack(fill="x")
@@ -123,6 +139,8 @@ def run_gui() -> int:
         txt = f"{f.title}\n[{STATUS_LABEL[f.status]}]\n\n{f.detail}\n"
         if f.evidence:
             txt += "\nDetails:\n" + "\n".join(f"• {e}" for e in f.evidence[:200])
+        if f.subjects:
+            txt += "\n\nBetroffene Dateien (für 'Vertrauen'/'Verdächtig'):\n" + "\n".join(f"• {x}" for x in f.subjects[:20])
         if f.fix:
             txt += f"\n\nBehebbar: {f.fix.title}" + (" (Administratorrechte nötig)" if f.fix.needs_admin else "")
             txt += f"\n{f.fix.description}\n→ Eintrag markieren und 'Ausgewählte beheben' klicken."
@@ -163,8 +181,10 @@ def run_gui() -> int:
         set_buttons(False)
 
         def work():
-            res = run_audit(system, lambda label, i, n: in_ui(progress.configure, {"text": f"Prüfe {label} ({i + 1}/{n}) …"}))
+            res = run_audit(system, lambda label, i, n: in_ui(progress.configure, {"text": f"Prüfe {label} ({i + 1}/{n}) …"}),
+                            learner=learner)
             in_ui(show_result, res)
+            in_ui(refresh_status)
         threading.Thread(target=work, daemon=True).start()
 
     def do_apply(fixes, what: str):
@@ -233,6 +253,58 @@ def run_gui() -> int:
                 fh.write(to_html(r))
             webbrowser.open("file:///" + path.replace("\\", "/"))
 
+    def selected_findings():
+        return [state["by_iid"][i] for i in tree.selection() if i in state["by_iid"]]
+
+    def set_verdict(verdict: str):
+        fs = selected_findings()
+        if not fs:
+            messagebox.showinfo(APP_NAME, "Bitte zuerst einen oder mehrere Befunde markieren.")
+            return
+        text = {"trusted": "als VERTRAUENSWÜRDIG merken? Sie werden künftig nur noch als Hinweis angezeigt – "
+                           "außer die Datei wird verändert.",
+                "malicious": "als VERDÄCHTIG merken? Sie werden künftig immer als Gefahr gemeldet."}[verdict]
+        if not messagebox.askyesno(APP_NAME, f"{len(fs)} Befund(e) {text}"):
+            return
+        for f in fs:
+            learner.set_verdict(f, verdict)
+        start_audit()
+
+    def update_now():
+        progress.configure(text="Aktualisiere Bedrohungsdaten …")
+
+        def work():
+            r = intel.update(system, force=True)
+            info = updater.check()
+            msg = r.message + "\n\n" + info.message
+            if info.available and trust.PUBLIC_KEY_HEX and selfinfo.is_frozen():
+                msg += "\n\nNeue Version wird beim nächsten Hintergrund-Lauf geprüft und signaturgeprüft installiert."
+            elif info.available and info.url:
+                msg += f"\n\nDownload: {info.url}"
+            in_ui(messagebox.showinfo, APP_NAME, msg)
+            in_ui(refresh_status)
+            in_ui(progress.configure, {"text": ""})
+        threading.Thread(target=work, daemon=True).start()
+
+    def toggle_background():
+        if not system.is_windows:
+            return
+        if selfinfo.autostart_installed(system):
+            selfinfo.uninstall_autostart(system)
+            messagebox.showinfo(APP_NAME, "Hintergrundschutz ausgeschaltet (startet nicht mehr bei der Anmeldung).")
+        else:
+            selfinfo.install_autostart(system)
+            import subprocess
+
+            try:
+                subprocess.Popen(selfinfo.background_command(), creationflags=0x08000000)
+            except OSError:
+                pass
+            messagebox.showinfo(APP_NAME, "Hintergrundschutz ist an: Er läuft unsichtbar ab jeder Anmeldung, aktualisiert "
+                                          "die Bedrohungsdaten alle 6 Stunden, lernt den Normalzustand und meldet Auffälliges "
+                                          "per Windows-Benachrichtigung.")
+        refresh_status()
+
     def log_event(e):
         log.configure(state="normal")
         log.insert("end", f"{e.time}  {e.title}: {e.detail}\n", (e.level,))
@@ -253,7 +325,7 @@ def run_gui() -> int:
             return
         if not system.is_windows:
             return
-        m = Monitor(system, lambda e: in_ui(log_event, e))
+        m = Monitor(system, lambda e: in_ui(log_event, e), learner=learner)
         state["monitor"] = m
         m.start()
         mon_btn.configure(text="Wächter stoppen")
@@ -268,15 +340,24 @@ def run_gui() -> int:
     mon_btn = ttk.Button(bar, text="Wächter starten", command=toggle_monitor)
     for b in (b_audit, b_rec, b_sel, b_undo, b_rep, mon_btn):
         b.pack(side="left", padx=(0, 6))
+    bar2 = ttk.Frame(root, padding=(10, 0, 10, 8))
+    bar2.pack(fill="x", before=pane)
+    b_trust = ttk.Button(bar2, text="✓ Vertrauenswürdig", command=lambda: set_verdict("trusted"))
+    b_dist = ttk.Button(bar2, text="✗ Verdächtig", command=lambda: set_verdict("malicious"))
+    b_upd = ttk.Button(bar2, text="Jetzt aktualisieren", command=update_now)
+    b_bg = ttk.Button(bar2, text="Hintergrundschutz an/aus", command=toggle_background)
+    for b in (b_trust, b_dist, b_upd, b_bg):
+        b.pack(side="left", padx=(0, 6))
     progress.pack(side="left", padx=10)
 
     def set_buttons(enabled: bool):
         has = enabled and state["result"] is not None
         b_audit.configure(state="normal" if enabled else "disabled")
-        for b in (b_rec, b_sel, b_rep):
+        for b in (b_rec, b_sel, b_rep, b_trust, b_dist):
             b.configure(state="normal" if has else "disabled")
 
     set_buttons(True)
+    refresh_status()
     pump()
     if system.is_windows:
         root.after(300, start_audit)
@@ -284,4 +365,5 @@ def run_gui() -> int:
     m = state["monitor"]
     if m:
         m.stop()
+    learner.save()
     return 0

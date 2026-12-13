@@ -52,6 +52,41 @@ oewsec/
 7. **Fehlertolerant.** Schlägt eine Prüfung fehl (z. B. ohne Adminrechte), erscheint sie als „Nicht prüfbar“. Die
    übrigen Prüfungen laufen weiter.
 
+## Lernen und Anpassung (ab Version 1.1)
+
+```
+ öffentliche Quellen ──► GitHub Actions (täglich) ──► intel/threats.json (+ .sig)
+ LOLRMM, Stalkerware-     tools/build_intel.py          │  HTTPS, nur GitHub-Hosts,
+ Indikatoren, abuse.ch    prüft mit derselben           │  alle 6 h
+ + intel/curated.json     Logik wie das Programm        ▼
+                                                  oewsec/intel.py: prüfen → (Signatur) → nur ergänzen
+                                                        │
+ Ihr PC ──► Wächter/Prüfung ──► oewsec/learning.py ─────┤
+            Momentaufnahmen      Normalzustand +        ▼
+                                 Ihre Entscheidungen   Befunde und Meldungen
+```
+
+* **Zentral lernen (Bedrohungsdaten):** Der Feed enthält nur Daten und kann nur ergänzen. Zeitgebundene
+  Indikatoren (IPs, Domains, Hashes) verfallen nach 90 Tagen. Fällt eine Quelle aus, bleibt ihr letzter Stand
+  erhalten. Der Builder wendet dieselbe Prüfung an wie das Programm, damit nichts ausgeliefert wird, was
+  abgelehnt würde.
+* **Lokal lernen (Anomalien):** In der Lernphase entsteht eine Liste des Normalen je Art (Autostart, Kamera,
+  Mikrofon, Ports, Programme aus Benutzerordnern, Programme mit Internetverbindung, Fernwartung). Danach wird jedes
+  neue Element genau einmal gemeldet. Ein bewusst einfaches, nachvollziehbares Verfahren: Jede Meldung sagt
+  genau, *was* neu ist.
+* **Rückmeldungen:** Entscheidungen werden je Datei mit SHA-256 gespeichert. Eine freigegebene, aber veränderte
+  Datei wird zur Gefahr hochgestuft, statt still durchgelassen.
+* **Signaturen:** Ed25519 in reinem Python (RFC 8032, gegen offiziellen Testvektor geprüft). Signiert wird
+  `"OEWSEC1:<zweck>:" + SHA-256(Datei)`. Der Zweck (`intel` oder `program`) verhindert, dass Signaturen
+  vertauscht werden.
+* **Programm-Updates:** Nur mit gültiger `program`-Signatur. Die laufende EXE wird umbenannt (`.old`) und
+  ersetzt, die neue Version gilt ab dem nächsten Start. Ohne hinterlegten Schlüssel gibt es nur einen Hinweis.
+
+Warum kein „KI-Modell“? Ein lokal trainiertes Modell hätte auf einem einzelnen PC viel zu wenige Beispiele für
+Spionage-Software. Es würde entweder ständig Fehlalarm geben oder nichts finden, und niemand könnte
+nachvollziehen, *warum* es etwas meldet. Die Kombination aus gemeinschaftlich gepflegten Bedrohungsdaten,
+gelerntem Normalzustand und Ihren Entscheidungen ist erklärbar und robust.
+
 ## Grenzen
 
 - Die Erkennung arbeitet mit Signaturen und Heuristiken. Umbenannte oder neue Spionage-Software fällt nur über die
@@ -65,7 +100,7 @@ oewsec/
 
 ## Mögliche Erweiterungen
 
-- Wächter als Windows-Dienst bzw. mit Symbol im Infobereich (Autostart des Wächters selbst)
+- Symbol im Infobereich für den Hintergrundschutz
 - Firewall-Regeln pro Programm („Dieses Programm darf nicht ins Internet“)
 - Hash-Abgleich unbekannter Programme mit VirusTotal (nur mit Zustimmung, da Daten gesendet werden)
 - Prüfung von Browser-Erweiterungen (Chrome/Edge/Firefox)

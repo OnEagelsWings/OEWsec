@@ -32,8 +32,12 @@ class AuditResult:
         return [f for f in self.findings if f.fix is not None and f.status != "ok"]
 
 
-def run_audit(system: System, progress: Callable[[str, int, int], None] | None = None) -> AuditResult:
-    ctx = Context(system)
+def run_audit(system: System, progress: Callable[[str, int, int], None] | None = None,
+              learner=None) -> AuditResult:
+    from oewsec import intel
+
+    intel.ensure_loaded(system)
+    ctx = Context(system, learner)
     t0 = time.time()
     result = AuditResult(started=time.strftime("%d.%m.%Y %H:%M:%S"), admin=system.is_admin())
     for i, (label, fn, category) in enumerate(ALL_CHECKS):
@@ -47,6 +51,8 @@ def run_audit(system: System, progress: Callable[[str, int, int], None] | None =
             result.findings.append(Finding(f"error:{fn.__name__}", category, f"{label}: nicht prüfbar{hint}", "error", msg))
     if progress:
         progress("fertig", len(ALL_CHECKS), len(ALL_CHECKS))
+    if learner is not None:
+        learner.apply_verdicts(result.findings)
     result.findings = sort_findings(result.findings)
     result.duration = time.time() - t0
     return result

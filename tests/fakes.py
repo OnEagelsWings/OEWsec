@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import tempfile
+
 from oewsec.system import Connection, Process, Signature, System
 
 
@@ -18,8 +20,10 @@ class FakeSystem(System):
         self.files: dict[str, str] = {}
         self.dirs: dict[str, list[str]] = {}
         self.environ = {"APPDATA": r"C:\Users\u\AppData\Roaming", "PROGRAMDATA": r"C:\ProgramData",
-                        "SystemRoot": r"C:\Windows", "SystemDrive": "C:"}
+                        "SystemRoot": r"C:\Windows", "SystemDrive": "C:",
+                        "LOCALAPPDATA": tempfile.mkdtemp(prefix="oewsec-test-")}
         self.admin = admin
+        self.hashes: dict[str, str] = {}
 
     # Registry
     def _k(self, hive, path):
@@ -91,6 +95,15 @@ class FakeSystem(System):
         return {p: self.sigs.get(p, Signature("Valid", "CN=Test")) for p in paths if p}
 
     def read_text(self, path):
+        return self.files.get(path)
+
+    def file_exists(self, path):
+        return path in self.files or path in self.hashes
+
+    def file_sha256(self, path, max_bytes=0):
+        return self.hashes.get(path)
+
+    def read_tail(self, path, max_bytes=0):
         return self.files.get(path)
 
     def list_dir(self, path):

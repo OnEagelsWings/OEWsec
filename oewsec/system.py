@@ -182,6 +182,31 @@ class System:
     def file_exists(self, path: str) -> bool:
         return os.path.isfile(path)
 
+    def file_sha256(self, path: str, max_bytes: int = 512 * 1024 * 1024) -> str | None:
+        """SHA-256 einer Datei (None, wenn nicht lesbar oder zu groß)."""
+        import hashlib
+
+        try:
+            if os.path.getsize(path) > max_bytes:
+                return None
+            h = hashlib.sha256()
+            with open(path, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                    h.update(chunk)
+            return h.hexdigest()
+        except OSError:
+            return None
+
+    def read_tail(self, path: str, max_bytes: int = 256 * 1024) -> str | None:
+        try:
+            with open(path, "rb") as fh:
+                fh.seek(0, os.SEEK_END)
+                size = fh.tell()
+                fh.seek(max(0, size - max_bytes))
+                return fh.read().decode("utf-8", "replace")
+        except OSError:
+            return None
+
     def env(self, name: str, default: str = "") -> str:
         return os.environ.get(name, default)
 

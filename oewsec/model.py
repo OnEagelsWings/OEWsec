@@ -85,6 +85,7 @@ class Finding:
     detail: str = ""
     evidence: list[str] = field(default_factory=list)
     fix: Fix | None = None
+    subjects: list[str] = field(default_factory=list)  # betroffene Dateien (für Lernen/Freigaben)
 
     def to_dict(self) -> dict:
         return {
@@ -96,6 +97,7 @@ class Finding:
             "status_label": STATUS_LABEL.get(self.status, self.status),
             "detail": self.detail,
             "evidence": list(self.evidence),
+            "subjects": list(self.subjects),
             "fix": None if self.fix is None else {
                 "id": self.fix.id,
                 "title": self.fix.title,
