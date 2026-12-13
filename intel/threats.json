@@ -48,6 +48,7 @@
   "46.40.125.240": "Stalkerware FreeAndroidSpy",
   "47.252.23.40": "Stalkerware MyCellSpy",
   "47.88.63.70": "Stalkerware ClevGuard",
+  "50.16.16.211": "Botnetz-Steuerserver (Feodo Tracker)",
   "50.28.38.175": "Stalkerware EasyPhoneTrack",
   "51.15.183.209": "Stalkerware MobileTrackerFree",
   "52.22.130.9": "Stalkerware KidsShield",
@@ -109,7 +110,7 @@
    "reason": "löscht Wiederherstellungspunkte (typisch für Erpressungstrojaner)"
   }
  ],
- "generated": "2026-12-13T19:23:14Z",
+ "generated": "2026-12-13T19:38:49Z",
  "min_app_version": "1.1.0",
  "protected_domains": [
   "malwarebytes.org",
@@ -2223,6 +2224,7 @@
  "schema": 1,
  "sources": [
   "curated",
+  "feodo",
   "lolrmm",
   "stalkerware"
  ],
