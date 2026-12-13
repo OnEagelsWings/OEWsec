@@ -87,5 +87,16 @@ jobs:
             audit.json
       - name: Release (bei Tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "${{ github.ref_name }}" (Get-ChildItem dist -Include *.exe,*.sig -Recurse | % FullName) --title "OEWsec ${{ github.ref_name }}" --notes "Windows-Programm, siehe README."
+        run: |
+          $tag = "${{ github.ref_name }}"
+          Get-FileHash dist\*.exe -Algorithm SHA256 | % { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist\SHA256.txt
+          $files = Get-ChildItem dist -Include *.exe,*.sig,SHA256.txt -Recurse | % FullName
+          # Wurde das Release schon auf GitHub angelegt (z. B. über die Webseite), nur die Dateien anhängen.
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $files --clobber
+          } else {
+            gh release create $tag $files --title "OEWsec Spionageschutz $tag" --notes-file RELEASE_NOTES.md
+          }
