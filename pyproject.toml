@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oewsec"
+version = "1.0.0"
+description = "OEWsec Spionageschutz – schützt Windows vor dem Ausspionieren"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+oewsec = "oewsec.cli:main"
+
+[tool.setuptools]
+packages = ["oewsec"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
