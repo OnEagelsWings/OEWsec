@@ -110,7 +110,7 @@
    "reason": "löscht Wiederherstellungspunkte (typisch für Erpressungstrojaner)"
   }
  ],
- "generated": "2026-12-28T13:07:42Z",
+ "generated": "2026-12-29T12:33:39Z",
  "min_app_version": "1.1.0",
  "protected_domains": [
   "malwarebytes.org",
@@ -2224,7 +2224,9 @@
  "schema": 1,
  "sources": [
   "curated",
-  "feodo"
+  "feodo",
+  "lolrmm",
+  "stalkerware"
  ],
  "spyware_names": {
   "1topspy": "HelloSpy",
@@ -3926,5 +3928,5 @@
   "7707": "AsyncRAT",
   "8808": "AsyncRAT"
  },
- "version": "2026-12-28"
+ "version": "2026-12-29"
 }
